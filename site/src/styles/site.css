@@ -168,7 +168,7 @@ section { position: relative; }
 .nav-links a:hover { color: var(--fg-1); }
 
 /* ── Hero ─────────────────────────────────────────────────────── */
-.hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; padding: 28px 0 0; }
+.hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; padding: 60px 0 0; }
 .hero .display { margin: 22px 0 22px; font-size: clamp(40px, 4.3vw, 62px); line-height: 1.04; }
 .hero .cta { margin: 36px 0 24px; }
 .hero-term .term-body { font-size: 13px; }
@@ -330,7 +330,7 @@ section { position: relative; }
   .wrap { padding: 0 22px; }
   .rule .seg { left: 22px; } .rule .seg.r { right: 22px; left: auto; } .rule .seg.a, .rule .seg.b { display: none; }
   .hero, .sec-head, .get, .shape, .cta-grid, .foot-grid, .foot-bar, .safety-map { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 48px; padding-top: 20px; }
+  .hero { gap: 48px; padding-top: 36px; }
   .stats { grid-template-columns: 1fr 1fr; gap: 40px 28px; } .stat::before { right: 0; }
   .nav-links { display: none; }
   .step { grid-column: span 12; }
