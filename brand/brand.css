@@ -17,7 +17,7 @@ code, kbd { font-family: var(--font-mono); font-size: .92em; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; position: relative; }
 
 /* ── Type ─────────────────────────────────────────────────────── */
-.serif { font-family: var(--font-serif); font-weight: var(--serif-weight); letter-spacing: var(--serif-tracking); font-variation-settings: "opsz" var(--serif-opsz); }
+.serif { font-family: var(--font-serif); font-weight: var(--serif-weight); letter-spacing: var(--serif-tracking); font-optical-sizing: auto; }
 .display { font-size: var(--text-display); line-height: 1.02; }
 .h1 { font-size: var(--text-h1); line-height: 1.05; }
 .h2 { font-size: var(--text-h2); line-height: 1.08; }
@@ -177,7 +177,7 @@ code, kbd { font-family: var(--font-mono); font-size: .92em; }
 .stats .stat:last-child::before { right: 0; }
 .stat::after { content: ""; position: absolute; top: -2px; left: 0; width: 34px; height: 5px; border-radius: 1.5px; background: var(--c); }
 .stat .n { font: 400 var(--text-stat)/1 var(--font-mono); letter-spacing: -0.04em; color: var(--fg-1); }
-.stat .n small { font: var(--serif-weight) 26px var(--font-serif); font-variation-settings: "opsz" var(--serif-opsz); letter-spacing: 0; margin-left: 6px; }
+.stat .n small { font: var(--serif-weight) 26px var(--font-serif); letter-spacing: 0; margin-left: 6px; }
 .stat p { color: var(--fg-2); margin-top: 14px; font-size: 15px; }
 
 /* ── Logo construction ────────────────────────────────────────── */
@@ -283,7 +283,7 @@ code, kbd { font-family: var(--font-mono); font-size: .92em; }
 /* ── Voice ────────────────────────────────────────────────────── */
 .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .say { padding: 28px 32px; }
-.say .q { font-family: var(--font-serif); font-weight: var(--serif-weight); font-variation-settings: "opsz" var(--serif-opsz); font-size: 23px; line-height: 1.38; letter-spacing: -0.01em; margin: 18px 0 0; }
+.say .q { font-family: var(--font-serif); font-weight: var(--serif-weight); font-size: 23px; line-height: 1.38; letter-spacing: -0.01em; margin: 18px 0 0; }
 .say.no .q { color: var(--fg-3); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--pink) 60%, transparent); text-decoration-thickness: 1px; }
 .rules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
 .rules li { align-content: start; padding: 22px 32px 24px; border-top: 1px solid var(--ink-4); display: grid; grid-template-columns: 28px 1fr; gap: 6px 0; }

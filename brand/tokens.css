@@ -32,13 +32,11 @@
   --cyan-muted: #0f6f99;
 
   /* ── Type ───────────────────────────────────────────────────── */
-  --font-serif: "Tiempos Headline", "Newsreader", "Iowan Old Style", Georgia, serif;   /* headlines, quotes; see fonts/README.md */
+  --font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;   /* headlines, quotes */
   --font-sans:  "Inter", ui-sans-serif, system-ui, sans-serif;     /* UI, body */
-  /* Tiempos Headline Light is the display face. Weight and opsz tune the Newsreader
-     fallback to match it (Tiempos is static, so it ignores them). Never bold. */
-  --serif-weight: 330;
-  --serif-opsz: 24;
-  --serif-tracking: -0.01em;
+  /* Source Serif 4 Regular. Optical size follows the font size (auto). Never bold. */
+  --serif-weight: 400;
+  --serif-tracking: -0.015em;
   --font-mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, numbers, commands */
 
   --text-display: clamp(48px, 6.2vw, 80px);

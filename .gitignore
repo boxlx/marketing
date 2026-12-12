@@ -1,4 +1,8 @@
-# Font files are licensed per domain. Never commit test fonts; add the
-# licensed Tiempos file only once the licence covers this use (see brand/fonts/README.md).
-brand/fonts/local-test/
-brand/fonts/*.woff2
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+site/public/favicon.svg
+site/public/og.png
+site/public/box-app-icon-orange.svg
