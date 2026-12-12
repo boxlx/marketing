@@ -1,6 +1,6 @@
 ---
 import CopyButton from './CopyButton.astro';
-import { REPO } from '../lib/site';
+import GitHubButton from './GitHubButton.astro';
 const faqs = [
   { c: 'cyan', q: 'What do I need?', a: 'A fresh Ubuntu 24.04+ or Debian 12+ machine you can SSH into, and root. A $5 VPS is plenty.' },
   { c: 'pink', q: 'Is box a new distro?', a: 'No. It’s an installer and a CLI on top of stock Ubuntu or Debian. There’s nothing exotic to maintain.' },
@@ -18,7 +18,7 @@ const dots = ['', 'cyan', '', '', 'pink', '', 'yellow', '', 'yellow', '', '', 'c
       <p class="lede" style="margin-top:20px">Point box at a fresh machine. A few minutes later you can SSH in from anywhere and start working, with your agents already set up.</p>
       <div class="row" style="margin:34px 0 24px">
         <CopyButton seed={23} />
-        <a class="btn btn-ghost" href={REPO}>Star on GitHub</a>
+        <GitHubButton label="Star on GitHub" />
       </div>
       <div class="ticks">
         <span class="c-cyan"><i class="sq"></i>One command</span>

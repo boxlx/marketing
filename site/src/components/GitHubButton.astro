@@ -1,0 +1,13 @@
+---
+// GitHub link with the star count from build time. Shows "Star" when there's no count yet.
+import { REPO, getStars, formatStars } from '../lib/site';
+interface Props { label?: string; size?: 'sm' | 'md' }
+const { label = 'GitHub', size = 'md' } = Astro.props;
+const n = await getStars();
+const count = n ? formatStars(n) : null;
+---
+<a class={`btn btn-ghost btn-gh${size === 'sm' ? ' sm' : ''}`} href={REPO} aria-label={count ? `${label}: ${n} stars` : `${label}: star box`}>
+  <svg class="gh" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><use href="#gh"/></svg>
+  <span>{label}</span>
+  <span class="stars"><svg viewBox="0 0 7 7" width="11" height="11" aria-hidden="true"><use href="#px-star"/></svg>{count ?? 'Star'}</span>
+</a>

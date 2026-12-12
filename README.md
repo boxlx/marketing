@@ -31,6 +31,11 @@ npm run preview   # build, then serve dist/ the way Cloudflare will (wrangler de
 npm run deploy    # build, then wrangler deploy
 ```
 
+The GitHub button shows the repo's star count, read once at build time. To
+avoid GitHub's rate limit, build with a token, e.g.
+`GITHUB_TOKEN=$(gh auth token) npm run deploy`. If GitHub can't be reached, or
+there are no stars yet, the button just says "Star".
+
 It deploys as a Worker with static assets only (`site/wrangler.jsonc`): no
 Worker script, no bindings. `404.astro` becomes the not-found page, and
 `public/_headers` sets the security and cache headers. To serve it on

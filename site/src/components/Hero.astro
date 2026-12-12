@@ -1,6 +1,7 @@
 ---
 import CopyButton from './CopyButton.astro';
-import { REPO, VERSION } from '../lib/site';
+import GitHubButton from './GitHubButton.astro';
+import { VERSION } from '../lib/site';
 ---
 <section class="wrap">
   <div class="hero">
@@ -10,7 +11,7 @@ import { REPO, VERSION } from '../lib/site';
       <p class="lede">Bring an old PC, a VM or a $5 VPS. One command sets up SSH, Docker, languages and three coding agents, behind a firewall that won’t lock you out.</p>
       <div class="row cta">
         <CopyButton />
-        <a class="btn btn-ghost" href={REPO}>View on GitHub</a>
+        <GitHubButton label="View on GitHub" />
       </div>
       <div class="ticks">
         <span class="c-cyan"><i class="sq"></i>Ubuntu and Debian</span>

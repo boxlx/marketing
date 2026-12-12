@@ -1,8 +1,8 @@
 ---
-import { REPO } from '../lib/site';
+import GitHubButton from './GitHubButton.astro';
 ---
 <header class="site-head">
-  <nav class="wrap nav" aria-label="Main">
+  <nav class="nav" aria-label="Main">
     <a href="/" aria-label="box home"><svg class="lockup" viewBox="0 0 75.4 20.8" role="img" aria-label="box"><use href="#lockup"/></svg></a>
     <div class="nav-links">
       <a href="#how">How it works</a>
@@ -11,6 +11,6 @@ import { REPO } from '../lib/site';
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn btn-ghost sm" href={REPO}>GitHub</a>
+    <GitHubButton size="sm" />
   </nav>
 </header>
