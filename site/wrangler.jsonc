@@ -6,7 +6,10 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
-  // To serve on box.ommishra.in (the ommishra.in zone must be on this Cloudflare account):
-  // "routes": [{ "pattern": "box.ommishra.in", "custom_domain": true }]
+  },
+  // Custom domain: Cloudflare creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "box.ommishra.in", "custom_domain": true }],
+  // Only the custom domain serves the site; no *.workers.dev copy.
+  "workers_dev": false,
+  "preview_urls": false
 }

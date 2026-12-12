@@ -37,10 +37,11 @@ avoid GitHub's rate limit, build with a token, e.g.
 there are no stars yet, the button just says "Star".
 
 It deploys as a Worker with static assets only (`site/wrangler.jsonc`): no
-Worker script, no bindings. `404.astro` becomes the not-found page, and
-`public/_headers` sets the security and cache headers. To serve it on
-box.ommishra.in, uncomment the `routes` entry in `wrangler.jsonc`. That needs
-the ommishra.in zone on the same Cloudflare account.
+Worker script, no bindings. It's served only on the custom domain
+box.ommishra.in, and Cloudflare manages its DNS record and certificate. There's
+no workers.dev copy. `404.astro` becomes the not-found page, and
+`public/_headers` sets the security and cache headers. `npm run deploy`
+publishes straight to the live site.
 
 Sections live in `site/src/components/`. Copy and links to the box repo are in
 the components and `site/src/lib/site.ts`.
