@@ -1,0 +1,15 @@
+/* Display face: Tiempos Headline Light (Klim Type Foundry, licence required).
+   1. brand/fonts/tiempos-headline-light.woff2: the licensed file, once bought.
+   2. brand/fonts/local-test/…: Klim's test font, for local evaluation only.
+      Both are gitignored. If neither is present, the font stack falls back to Newsreader.
+   size-adjust makes Tiempos set at the same width as Newsreader at weight 330 and opsz 24,
+   so the type sizes in tokens.css work with either font. */
+@font-face {
+  font-family: "Tiempos Headline";
+  src: url("tiempos-headline-light.woff2") format("woff2"),
+       url("local-test/test-tiempos-headline-light.woff2") format("woff2");
+  font-weight: 200 400;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 89.5%;
+}

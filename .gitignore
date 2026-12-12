@@ -1,0 +1,4 @@
+# Font files are licensed per domain. Never commit test fonts; add the
+# licensed Tiempos file only once the licence covers this use (see brand/fonts/README.md).
+brand/fonts/local-test/
+brand/fonts/*.woff2

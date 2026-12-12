@@ -65,11 +65,11 @@ cyan, pink, yellow, purple.
 
 | Family | Job | Rules |
 |---|---|---|
-| **Newsreader** | headlines, quotes, big words | weight 330, optical size 24 (`opsz` fixed, not auto); tracking −2.5%; never bold |
+| **Tiempos Headline Light** (Klim, paid) | headlines, quotes, big words | Light only, never bold; tracking −1%. Fallback: **Newsreader** at weight 330, `opsz` 24. See `fonts/README.md` for licensing |
 | **Inter** | body and UI | 400 body (16–18/1.6), 500 for buttons and links |
 | **Geist Mono** | labels, numbers, commands | labels 12px, uppercase, +14% tracking; stats 56px, −4% |
 
-All three are free on Google Fonts. When the site ships, self-host them.
+Inter, Geist Mono and Newsreader are free on Google Fonts. Tiempos Headline needs a Klim web licence before it goes on the public site. Until then, the site ships with Newsreader. When the site ships, self-host them all.
 
 ## Elements
 
