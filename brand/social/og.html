@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>box · social card</title>
+<!-- 1200×630 social card. Render: chromium --headless --screenshot=og.png --window-size=1200,630 og.html -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--ink-1); color: var(--fg-1); -webkit-font-smoothing: antialiased; }
+  .card { position: absolute; inset: 0; padding: 72px 80px;
+    background-image: radial-gradient(circle, #333 1px, transparent 1.4px); background-size: 24px 24px; background-position: 12px 12px; }
+  .label { font: 500 15px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); display: flex; align-items: center; gap: 12px; }
+  .sq { width: 10px; height: 10px; border-radius: 2px; background: var(--c); display: inline-block; }
+  h1 { font: 400 76px/1.03 var(--font-serif); letter-spacing: -0.025em; margin: 34px 0 0; max-width: 760px; }
+  .cmd { position: absolute; left: 80px; bottom: 92px; font: 400 21px var(--font-mono); color: var(--fg-2);
+    background: var(--ink-0); border: 1px solid var(--ink-4); border-radius: 14px; padding: 16px 22px; display: flex; gap: 14px; align-items: center; }
+  .cmd b { color: var(--orange); font-weight: 400; }
+  .cmd i { width: 10px; height: 22px; background: var(--orange); display: inline-block; }
+  .mark { position: absolute; right: 96px; top: 150px; width: 252px; height: 252px; }
+  .lock { position: absolute; right: 80px; top: 64px; width: 104px; }
+  .domain { position: absolute; right: 80px; bottom: 104px; font: 400 18px var(--font-mono); color: var(--fg-3); }
+  .rule { position: absolute; left: 0; right: 0; bottom: 48px; height: 1px; background: repeating-linear-gradient(90deg, #3d3d3d 0 3px, transparent 3px 7px); }
+  .seg { position: absolute; top: -2px; display: flex; gap: 3px; } .seg i { height: 5px; border-radius: 1.5px; background: var(--c); display: block; }
+  .px { position: absolute; bottom: 0; width: 40px; height: 40px; background: var(--c); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+    <path fill="#EDEDED" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/>
+    <path fill="#00A6E8" d="M0 0h1v1H0z"/><path fill="#FF3D7F" d="M6 0h1v1H6z"/><path fill="#FFE600" d="M6 6h1v1H6z"/><path fill="#9B1BFF" d="M0 6h1v1H0z"/>
+    <path fill="#EDEDED" d="M2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2z"/><path fill="#FF7A1A" d="M4 4h1v1H4z"/>
+  </symbol>
+</svg>
+<div class="card">
+  <p class="label"><i class="sq" style="--c:var(--yellow)"></i>Open source · v0.1</p>
+  <h1>Turn any Linux machine into a box for your agents.</h1>
+  <img class="lock" src="../logo/box-lockup.svg" alt="">
+  <svg class="mark" viewBox="0 0 7 7"><use href="#mark"/></svg>
+  <div class="cmd"><b>$</b><span>curl -fsSL …/install.sh | sudo bash</span><i></i></div>
+  <span class="domain">box.ommishra.in</span>
+</div>
+<div class="rule">
+  <span class="seg" style="left:80px"><i style="width:6px;--c:var(--cyan)"></i><i style="width:6px;--c:var(--pink)"></i><i style="width:18px;--c:var(--yellow)"></i><i style="width:56px;--c:var(--purple)"></i></span>
+  <span class="seg" style="right:80px"><i style="width:6px;--c:var(--green)"></i><i style="width:6px;--c:var(--cyan)"></i><i style="width:56px;--c:var(--pink)"></i></span>
+</div>
+<span class="px" style="left:0; --c:var(--purple)"></span><span class="px" style="left:40px; --c:var(--cyan)"></span><span class="px" style="left:0; bottom:40px; --c:var(--yellow)"></span>
+<span class="px" style="right:0; --c:var(--pink)"></span><span class="px" style="right:40px; --c:var(--yellow)"></span><span class="px" style="right:0; bottom:40px; --c:var(--cyan)"></span>
+</body>
+</html>

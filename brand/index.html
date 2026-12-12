@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>box · brand book v0.1</title>
+<meta name="description" content="How box looks and talks: logo, color, type, elements and voice.">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+
+<!-- Shared shapes. Colors come from CSS variables, so one symbol covers every variant. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path style="fill:var(--mark-frame)" d="M1 0h5v1H1zM1 6h5v1H1zM0 1h1v5H0zM6 1h1v5H6z"/>
+      <path style="fill:var(--mark-c1)" d="M0 0h1v1H0z"/><path style="fill:var(--mark-c2)" d="M6 0h1v1H6z"/>
+      <path style="fill:var(--mark-c3)" d="M6 6h1v1H6z"/><path style="fill:var(--mark-c4)" d="M0 6h1v1H0z"/>
+      <path style="fill:var(--mark-prompt)" d="M2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2z"/>
+      <path style="fill:var(--mark-cursor)" d="M4 4h1v1H4z"/>
+    </symbol>
+    <symbol id="word" viewBox="0 -0.4 48 20.8">
+      <path style="fill:currentColor" d="M0 0h2.6v20H0zM0 13a7.2 7.2 0 1 1 14.4 0a7.2 7.2 0 1 1-14.4 0ZM2.6 13a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0ZM17.4 13a7.2 7.2 0 1 1 14.4 0a7.2 7.2 0 1 1-14.4 0ZM20 13a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0ZM34.8 6H38l10 14h-3.2zM44.8 6H48L38 20h-3.2z"/>
+    </symbol>
+    <symbol id="lockup" viewBox="0 -0.4 75.4 20.8">
+      <use href="#mark" width="20" height="20"/>
+      <use href="#word" x="27.4" y="-0.4" width="48" height="20.8"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#00A6E8" d="M3 0h1v1H3z" opacity=".55"/><path fill="#00A6E8" d="M3 1h1v2H3z"/>
+      <path fill="#FF3D7F" d="M6 3h1v1H6z" opacity=".55"/><path fill="#FF3D7F" d="M4 3h2v1H4z"/>
+      <path fill="#FFE600" d="M3 6h1v1H3z" opacity=".55"/><path fill="#FFE600" d="M3 4h1v2H3z"/>
+      <path fill="#9B1BFF" d="M0 3h1v1H0z" opacity=".55"/><path fill="#9B1BFF" d="M1 3h2v1H1z"/>
+      <path fill="#FF7A1A" d="M3 3h1v1H3z"/>
+      <path fill="#EDEDED" opacity=".45" d="M1 1h1v1H1zM5 1h1v1H5zM5 5h1v1H5zM1 5h1v1H1z"/>
+    </symbol>
+    <symbol id="px-arrow" viewBox="0 0 5 5" shape-rendering="crispEdges">
+      <path style="fill:currentColor" d="M2 0h1v1H2zM3 1h1v1H3zM0 2h5v1H0zM3 3h1v1H3zM2 4h1v1H2z"/>
+    </symbol>
+    <symbol id="px-chev" viewBox="0 0 4 7" shape-rendering="crispEdges">
+      <path style="fill:currentColor" d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0z"/>
+    </symbol>
+    <symbol id="px-copy" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path style="fill:currentColor" d="M2 0h5v1H2zM6 1h1v4H6zM0 2h5v1H0zM0 3h1v4H0zM4 3h1v4H4zM1 6h3v1H1z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <nav class="nav">
+    <a href="#top" aria-label="box"><svg class="lockup" viewBox="0 0 75.4 20.8" width="96"><use href="#lockup"/></svg></a>
+    <div class="nav-links">
+      <a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#elements">Elements</a><a href="#voice">Voice</a><a href="#applied">Applied</a>
+    </div>
+    <span class="badge c-yellow"><i class="sq"></i>Draft for review</span>
+  </nav>
+
+  <!-- ═════════════ HERO ═════════════ -->
+  <header class="hero" id="top">
+    <div>
+      <p class="label slash">Brand book · v0.1</p>
+      <h1 class="serif display">Pixels, plain words, and one orange button.</h1>
+      <p class="lede">This is how box looks and talks. A quiet dark base. Four colors for the four parts of core. A serif that sounds like a person, and a mono that sounds like a terminal.</p>
+      <div class="row" style="--gap:12px; margin-top:36px">
+        <a class="btn btn-primary" href="logo/box-lockup.svg" download>Download logo<span class="tail"><span class="dissolve" data-dissolve></span><svg width="7" height="12"><use href="#px-chev"/></svg></span></a>
+        <a class="btn btn-ghost" href="tokens.css">tokens.css</a>
+      </div>
+      <div class="row" style="--gap:24px; margin-top:26px; font-size:13px; color:var(--fg-2)">
+        <span class="row c-cyan" style="--gap:8px"><i class="sq"></i>Dark first</span>
+        <span class="row c-pink" style="--gap:8px"><i class="sq"></i>Made of pixels</span>
+        <span class="row c-yellow" style="--gap:8px"><i class="sq"></i>Every color means something</span>
+      </div>
+    </div>
+    <div class="card hero-art dots framed">
+      <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
+      <p class="label card-label"><i class="sq c-green"></i>box.ommishra.in</p>
+      <svg class="big-mark" viewBox="0 0 7 7"><use href="#mark"/></svg>
+      <svg class="spark" style="top:-14px; right:-14px" viewBox="0 0 7 7"><use href="#spark"/></svg>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat c-cyan"><div class="n">1</div><p>command to install</p></div>
+    <div class="stat c-pink"><div class="n">2<small>distros</small></div><p>Ubuntu and Debian</p></div>
+    <div class="stat c-yellow"><div class="n">3<small>agents</small></div><p>ready on first login</p></div>
+    <div class="stat c-purple"><div class="n">1<small>file</small></div><p>describes the whole machine</p></div>
+  </section>
+</div>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg mid"><i class="s c-green"></i></span>
+  <span class="seg mid2"><i class="s c-pink"></i><i class="s c-yellow"></i><i class="s c-purple"></i></span>
+  <span class="seg r"><i class="s c-green"></i><i class="s c-cyan"></i><i class="s c-orange"></i><i class="l c-pink"></i></span>
+</div></div>
+
+<!-- ═════════════ 01 LOGO ═════════════ -->
+<section class="wrap" id="logo">
+  <div class="sec-head">
+    <div>
+      <p class="label c-cyan"><i class="sq"></i>01 · Logo</p>
+      <h2 class="serif h1">A box with a prompt in it.</h2>
+    </div>
+    <p class="lede">The mark is a 7×7 pixel grid: the machine, the prompt your agents work at, and one orange cursor waiting for you. It's drawn on a grid, so it stays sharp from a 16px favicon to a billboard.</p>
+  </div>
+
+  <div class="construct">
+    <div class="card dots">
+      <p class="label card-label">Construction · 7 × 7</p>
+      <div class="px-grid" data-construct></div>
+      <div class="px-axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="card">
+      <ol class="meaning">
+        <li><span class="pill c-fg"><svg viewBox="0 0 7 7" style="--mark-c1:var(--fg-1);--mark-c2:var(--fg-1);--mark-c3:var(--fg-1);--mark-c4:var(--fg-1);--mark-prompt:transparent;--mark-cursor:transparent"><use href="#mark"/></svg><span class="n">01</span>Frame</span><p>The machine. A VPS, a VM, or the old PC under your desk.</p></li>
+        <li><span class="pill c-fg"><svg viewBox="2 2 3 3"><use href="#mark" width="7" height="7" style="--mark-cursor:transparent"/></svg><span class="n">02</span>Prompt</span><p>Where your agents live. box is a shell first, so the mark is too.</p></li>
+        <li><span class="pill c-orange"><i class="sq"></i><span class="n">03</span>Cursor</span><p>The one thing to do next. Orange always means action.</p></li>
+        <li><span class="pill c-purple"><span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="s c-yellow"></i><i class="s c-purple"></i></span><span class="n">04</span>Corners</span><p>The four parts of core: access, dev, agents, safety. Always in this order, clockwise from top left.</p></li>
+        <li><span class="pill c-fg"><svg viewBox="0 0 48 20.8" style="width:22px"><use href="#word"/></svg><span class="n">05</span>Wordmark</span><p>Lowercase and geometric, drawn to match the mark's stroke. Use the files, never retype it in a font.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="margin-top:20px">
+  <div class="grid" style="--cols:3">
+    <div class="tile framed" style="grid-column:span 2">
+      <span class="cross tl"></span><span class="cross br"></span>
+      <svg class="lk" viewBox="0 0 75.4 20.8" style="width:min(70%,380px)"><use href="#lockup"/></svg>
+      <div class="cap"><span class="label">Primary lockup</span><span class="label dim">box-lockup.svg</span></div>
+    </div>
+    <div class="tile">
+      <svg class="mk" viewBox="0 0 7 7"><use href="#mark"/></svg>
+      <div class="cap"><span class="label">Mark</span><span class="label dim">box-mark.svg</span></div>
+    </div>
+    <div class="tile light">
+      <svg class="lk" viewBox="0 0 75.4 20.8" style="color:#191919; --mark-frame:#191919; --mark-prompt:#191919"><use href="#lockup"/></svg>
+      <div class="cap"><span class="label">On light</span><span class="label">…-on-light.svg</span></div>
+    </div>
+    <div class="tile">
+      <svg class="lk" viewBox="0 0 75.4 20.8" style="--mark-c1:var(--fg-1);--mark-c2:var(--fg-1);--mark-c3:var(--fg-1);--mark-c4:var(--fg-1);--mark-cursor:var(--fg-1)"><use href="#lockup"/></svg>
+      <div class="cap"><span class="label">One color</span><span class="label dim">…-mono-white.svg</span></div>
+    </div>
+    <div class="tile">
+      <div class="row" style="--gap:28px">
+        <img src="logo/box-app-icon.svg" width="104" height="104" alt="box app icon, dark">
+        <img src="logo/box-app-icon-orange.svg" width="104" height="104" alt="box app icon, orange">
+      </div>
+      <div class="cap"><span class="label">App icons</span><span class="label dim">box-app-icon*.svg</span></div>
+    </div>
+  </div>
+
+  <div class="clear" style="margin-top:20px">
+    <div class="card clear-demo dots">
+      <p class="label card-label">Clear space</p>
+      <div class="clear-box">
+        <span class="cl" style="top:8px;left:50%;transform:translateX(-50%)">2 px-cells</span>
+        <svg viewBox="0 0 75.4 20.8" width="260"><use href="#lockup"/></svg>
+      </div>
+      <p class="muted" style="font-size:14px; margin-top:24px; text-align:center; max-width:30em">Keep two of the mark's pixel cells clear on every side. Nothing else goes in there, not even a crosshair.</p>
+    </div>
+    <div class="card pad">
+      <p class="label" style="margin-bottom:36px">Minimum size</p>
+      <div class="fav-row">
+        <figure><img src="logo/favicon.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+        <figure><img src="logo/favicon.svg" width="24" height="24" alt=""><figcaption>24</figcaption></figure>
+        <figure><img src="logo/favicon.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="logo/favicon.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+        <figure><img src="logo/box-app-icon.svg" width="72" height="72" alt=""><figcaption>72</figcaption></figure>
+        <figure style="margin-left:auto"><svg viewBox="0 0 75.4 20.8" width="72"><use href="#lockup"/></svg><figcaption>lockup ≥ 72px wide</figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:14px; margin-top:32px">The mark works down to 14px (2px per cell). Below 72px wide, drop the wordmark and use the mark alone. At small sizes, snap it to whole pixels: 7, 14, 21, 28px.</p>
+    </div>
+  </div>
+
+  <p class="label" style="margin:56px 0 20px"><i class="sq c-pink"></i>Please don't</p>
+  <div class="dont-grid">
+    <div class="dont"><div class="art"><svg viewBox="-1 -1 9 9"><g><rect x="1" y="0" width="5" height="1" rx=".5" fill="#EDEDED"/><rect x="1" y="6" width="5" height="1" rx=".5" fill="#EDEDED"/><rect x="0" y="1" width="1" height="5" rx=".5" fill="#EDEDED"/><rect x="6" y="1" width="1" height="5" rx=".5" fill="#EDEDED"/><circle cx=".5" cy=".5" r=".5" fill="#00A6E8"/><circle cx="6.5" cy=".5" r=".5" fill="#FF3D7F"/><circle cx="6.5" cy="6.5" r=".5" fill="#FFE600"/><circle cx=".5" cy="6.5" r=".5" fill="#9B1BFF"/><circle cx="2.5" cy="2.5" r=".5" fill="#EDEDED"/><circle cx="3.5" cy="3.5" r=".5" fill="#EDEDED"/><circle cx="2.5" cy="4.5" r=".5" fill="#EDEDED"/><circle cx="4.5" cy="4.5" r=".5" fill="#FF7A1A"/></g></svg></div><p><span class="x">✕</span>Round the pixels</p></div>
+    <div class="dont"><div class="art"><svg viewBox="0 0 7 7" style="--mark-c1:var(--yellow);--mark-c2:var(--purple);--mark-c3:var(--cyan);--mark-c4:var(--pink)"><use href="#mark"/></svg></div><p><span class="x">✕</span>Shuffle the corners</p></div>
+    <div class="dont"><div class="art"><svg viewBox="0 0 7 7" style="--mark-frame:var(--orange);--mark-prompt:var(--orange);--mark-cursor:var(--fg-1)"><use href="#mark"/></svg></div><p><span class="x">✕</span>Swap orange and white</p></div>
+    <div class="dont"><div class="art"><svg viewBox="0 0 7 7" style="transform:scaleX(1.45)" preserveAspectRatio="none"><use href="#mark"/></svg></div><p><span class="x">✕</span>Stretch or squash it</p></div>
+    <div class="dont"><div class="art"><svg viewBox="-2 -2 11 11" style="filter:drop-shadow(0 0 6px #ff3d7f) drop-shadow(0 0 14px #00a6e8)"><use href="#mark" width="7" height="7"/></svg></div><p><span class="x">✕</span>Add glows or shadows</p></div>
+    <div class="dont"><div class="art" style="background:linear-gradient(135deg,#ff3d7f,#ffe600)"><svg viewBox="0 0 7 7"><use href="#mark"/></svg></div><p><span class="x">✕</span>Put it on loud color</p></div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg r"><i class="l c-pink"></i><i class="s c-yellow"></i><i class="s c-cyan"></i><i class="m c-purple"></i></span>
+</div></div>
+
+<!-- ═════════════ 02 COLOR ═════════════ -->
+<section class="wrap" id="color">
+  <div class="sec-head">
+    <div>
+      <p class="label c-pink"><i class="sq"></i>02 · Color</p>
+      <h2 class="serif h1">Four pillars, one action.</h2>
+    </div>
+    <p class="lede">The base is near-black ink. Color is never decoration: each one stands for one part of box, and orange means “do this”. Keep color under 5% of any screen and it stays loud.</p>
+  </div>
+
+  <div class="grid" style="--cols:3">
+    <div class="swatch c-cyan"><div class="chip-big"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Cyan</h3><span class="hex">#00A6E8</span></div><p class="role">Access</p><p>SSH, mosh and Tailscale. Also links and anything informational.</p></div></div>
+    <div class="swatch c-pink"><div class="chip-big"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Pink</h3><span class="hex">#FF3D7F</span></div><p class="role">Dev</p><p>Docker, languages, gh. In status views, pink also marks what needs a look.</p></div></div>
+    <div class="swatch c-yellow"><div class="chip-big"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Yellow</h3><span class="hex">#FFE600</span></div><p class="role">Agents</p><p>Claude Code, Codex, OpenCode. In status views, yellow means work in progress.</p></div></div>
+    <div class="swatch c-purple"><div class="chip-big"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Purple</h3><span class="hex">#9B1BFF</span></div><p class="role">Safety</p><p>The firewall, restore points, unattended updates. The quiet stuff that keeps you safe.</p></div></div>
+    <div class="swatch c-orange"><div class="chip-big" style="background:linear-gradient(180deg,var(--orange-hi),var(--orange-lo))"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Orange</h3><span class="hex">#FF7A1A</span></div><p class="role">Action</p><p>The install button, the cursor, the one thing to do next. One per screen.</p></div></div>
+    <div class="swatch c-green"><div class="chip-big"><div class="px-steps"><b class="o"></b><b class="o"></b><b></b><b class="o"></b><b></b><b></b></div></div><div class="info"><div class="top"><h3 class="serif h3">Green</h3><span class="hex">#2FD08A</span></div><p class="role">Healthy</p><p>Running, passing, all good. Status only, never for buttons or headings.</p></div></div>
+  </div>
+
+  <div class="neutrals" style="margin-top:20px">
+    <div style="background:#121212"><b>Ink 0</b>#121212<br>terminals</div>
+    <div style="background:#191919"><b>Ink 1</b>#191919<br>page</div>
+    <div style="background:#1f1f1f"><b>Ink 2</b>#1F1F1F<br>cards</div>
+    <div style="background:#262626"><b>Ink 3</b>#262626<br>raised</div>
+    <div style="background:#2e2e2e"><b>Ink 4</b>#2E2E2E<br>hairlines</div>
+    <div style="background:#3d3d3d"><b>Ink 5</b>#3D3D3D<br>dashes</div>
+    <div style="background:#737373" class="lt"><b>Fg 3</b>#737373<br>hints</div>
+    <div style="background:#a3a3a3" class="lt"><b>Fg 2</b>#A3A3A3<br>body</div>
+    <div style="background:#ededed" class="lt"><b>Fg 1</b>#EDEDED<br>text, logo</div>
+  </div>
+
+  <div class="grid" style="--cols:2; margin-top:20px">
+    <div class="card pad">
+      <p class="label">Proportion on a screen</p>
+      <div class="ratio"><i style="flex:86; --c:#232323"></i><i style="flex:10; --c:var(--fg-2)"></i><i style="flex:1; --c:var(--cyan)"></i><i style="flex:1; --c:var(--pink)"></i><i style="flex:1; --c:var(--yellow)"></i><i style="flex:1; --c:var(--purple)"></i><i style="flex:.8; --c:var(--orange)"></i></div>
+      <div class="row" style="--gap:22px; font: 400 12px var(--font-mono); color:var(--fg-3)"><span>86% ink</span><span>10% text</span><span>4% pillars</span><span>&lt;1% orange</span></div>
+    </div>
+    <div class="card pad">
+      <p class="label" style="margin-bottom:22px">Tints · 10% fill, 45% border</p>
+      <div class="row">
+        <span class="badge c-cyan"><i class="sq"></i>Connected</span>
+        <span class="badge c-pink"><i class="sq"></i>Port blocked</span>
+        <span class="badge c-yellow"><i class="sq"></i>Agent working</span>
+        <span class="badge c-purple"><i class="sq"></i>Restore point</span>
+        <span class="badge c-green"><i class="sq"></i>Healthy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg mid"><i class="s c-green"></i><i class="m c-cyan"></i></span>
+  <span class="seg r"><i class="s c-pink"></i><i class="s c-yellow"></i><i class="s c-purple"></i></span>
+</div></div>
+
+<!-- ═════════════ 03 TYPE ═════════════ -->
+<section class="wrap" id="type">
+  <div class="sec-head">
+    <div>
+      <p class="label c-yellow"><i class="sq"></i>03 · Typography</p>
+      <h2 class="serif h1">A serif that talks, a mono that types.</h2>
+    </div>
+    <p class="lede">Three families, each with one job. All three are free and open, so the site, the docs and the CLI can use the same type.</p>
+  </div>
+
+  <div class="type-grid">
+    <div class="card specimen">
+      <p class="label">Display &amp; headlines</p>
+      <div class="serif aa">Aa</div>
+      <div class="meta"><div><h3 class="serif h3">Newsreader</h3><p class="muted" style="font-size:14px">Headlines and quotes. Regular 400, never bold.</p></div><span class="label dim">Serif</span></div>
+    </div>
+    <div class="card specimen">
+      <p class="label">Interface &amp; body</p>
+      <div class="aa" style="font-family:var(--font-sans); letter-spacing:-0.04em">Aa</div>
+      <div class="meta"><div><h3 class="h3" style="font-weight:500">Inter</h3><p class="muted" style="font-size:14px">Everything you read and click. 400 body, 500 UI.</p></div><span class="label dim">Sans</span></div>
+    </div>
+    <div class="card specimen">
+      <p class="label">Labels, numbers, code</p>
+      <div class="aa mono" style="letter-spacing:-0.06em">A0</div>
+      <div class="meta"><div><h3 class="h3 mono" style="font-size:21px">Geist Mono</h3><p class="muted" style="font-size:14px">Labels, stats, commands. Slashed zero.</p></div><span class="label dim">Mono</span></div>
+    </div>
+  </div>
+
+  <div class="card scale">
+    <div class="r"><span class="label">Display</span><span class="sample serif" style="font-size:64px; line-height:1.1">Any machine, ready.</span><span class="spec">Newsreader 400 · 80/1.02 · −2.2%</span></div>
+    <div class="r"><span class="label">H1</span><span class="sample serif" style="font-size:48px">Then it gets out of your way.</span><span class="spec">Newsreader 400 · 60/1.05 · −2.2%</span></div>
+    <div class="r"><span class="label">H3</span><span class="sample serif" style="font-size:24px">Reshape it by asking your agent.</span><span class="spec">Newsreader 400 · 24/1.25</span></div>
+    <div class="r"><span class="label">Body</span><span class="sample muted" style="font-size:18px">box installs a small, boring core. Everything else is opt-in.</span><span class="spec">Inter 400 · 16–18/1.6</span></div>
+    <div class="r"><span class="label">UI</span><span class="sample" style="font-size:15px; font-weight:500">Copy install command</span><span class="spec">Inter 500 · 14–15</span></div>
+    <div class="r"><span class="label">Label</span><span class="sample"><span class="label slash">How it works</span></span><span class="spec">Geist Mono 500 · 12 · +14% · caps</span></div>
+    <div class="r"><span class="label">Stat</span><span class="sample mono" style="font-size:56px; letter-spacing:-0.04em; line-height:1">1<span class="serif" style="font-size:26px; letter-spacing:0; margin-left:8px; color:var(--fg-2)">command</span></span><span class="spec">Geist Mono 400 · 56/1 · −4%</span></div>
+    <div class="r"><span class="label">Code</span><span class="sample mono" style="font-size:14px"><span style="color:var(--orange)">$</span> sudo box add postgres</span><span class="spec">Geist Mono 400 · 13.5/1.75</span></div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg r"><i class="s c-green"></i><i class="s c-cyan"></i><i class="s c-orange"></i><i class="l c-pink"></i></span>
+</div></div>
+
+<!-- ═════════════ 04 ELEMENTS ═════════════ -->
+<section class="wrap" id="elements">
+  <div class="sec-head">
+    <div>
+      <p class="label c-purple"><i class="sq"></i>04 · Elements</p>
+      <h2 class="serif h1">The parts the site is built from.</h2>
+    </div>
+    <p class="lede">Hairlines, dashes, pixel squares and crosshairs. Cards are calm. Color shows up in small, exact amounts: a square bullet, a tick above a number, a thin bar on a rule.</p>
+  </div>
+
+  <div class="el-grid">
+    <div class="card el" style="--span:5">
+      <p class="label card-label">Buttons</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#">Copy install command<span class="tail"><span class="dissolve" data-dissolve></span><svg width="7" height="12"><use href="#px-chev"/></svg></span></a>
+        <a class="btn btn-ghost" href="#">Read the docs</a>
+      </div>
+      <div class="row" style="--gap:28px">
+        <a class="link c-cyan" href="#">Install<svg><use href="#px-arrow"/></svg></a>
+        <a class="link c-yellow" href="#">Agent guide<svg><use href="#px-arrow"/></svg></a>
+        <a class="link c-pink" href="#">Modules<svg><use href="#px-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="card el" style="--span:4">
+      <p class="label card-label">Pills · one per pillar</p>
+      <div class="row">
+        <span class="pill c-cyan"><i class="sq"></i>Access</span>
+        <span class="pill c-pink"><i class="sq"></i>Dev</span>
+        <span class="pill c-yellow"><i class="sq"></i>Agents</span>
+        <span class="pill c-purple"><i class="sq"></i>Safety</span>
+      </div>
+      <div class="row"><span class="badge c-orange"><i class="sq"></i>Live</span><span class="badge c-green"><i class="sq"></i>v0.1</span><span class="badge c-fg"><i class="sq"></i>MIT</span></div>
+    </div>
+    <div class="card el" style="--span:3">
+      <p class="label card-label">Labels</p>
+      <span class="label slash">How it works</span>
+      <span class="label c-cyan"><i class="sq"></i>Step 01</span>
+      <span class="label"><i class="sq c-green"></i>Live status</span>
+    </div>
+
+    <div class="card el" style="--span:7">
+      <p class="label card-label">Terminal</p>
+      <div class="term">
+        <div class="term-head"><span class="label" style="font-size:11px"><i class="sq c-green"></i>ssh dev@box</span><span class="label dim" style="font-size:11px">bash</span></div>
+<div class="term-body"><span class="p">$</span> <span class="w">curl -fsSL https://raw.githubusercontent.com/boxlx/box/\
+    main/install.sh | sudo bash</span>
+
+<span class="k c-cyan"></span><span class="w">access </span>  openssh · mosh · tailscale       <span class="ok">✓</span>
+<span class="k c-pink"></span><span class="w">dev    </span>  docker · gh · mise               <span class="ok">✓</span>
+<span class="k c-yellow"></span><span class="w">agents </span>  claude · codex · opencode        <span class="ok">✓</span>
+<span class="k c-purple"></span><span class="w">safety </span>  firewall · snapshots · updates   <span class="ok">✓</span>
+
+<span class="w">box is ready.</span> ssh in from anywhere and start working. <span class="cur"></span></div>
+      </div>
+    </div>
+    <div class="card el" style="--span:5; justify-content:flex-start">
+      <p class="label card-label">Questions</p>
+      <div class="faq" style="margin-top:4px">
+        <details open><summary><i class="sq c-cyan"></i>What do I need?</summary><p>A fresh Ubuntu 24.04+ or Debian 12+ machine you can SSH into. A $5 VPS is plenty.</p></details>
+        <details><summary><i class="sq c-pink"></i>Is it a new distro?</summary><p>No. It's an installer and a CLI on top of stock Ubuntu or Debian.</p></details>
+        <details><summary><i class="sq c-yellow"></i>Which agents come with it?</summary><p>Claude Code, Codex and OpenCode, each set up to read the box guide.</p></details>
+        <details><summary><i class="sq c-purple"></i>Can it lock me out?</summary><p>It's built not to. Password login stays on until you have a key, and SSH config is tested before every reload.</p></details>
+      </div>
+    </div>
+
+    <div class="card el" style="--span:4">
+      <p class="label card-label">Stat</p>
+      <div class="stat c-orange" style="margin-top:8px"><div class="n">5<small>steps</small></div><p>from bare metal to an agent at a prompt</p></div>
+    </div>
+    <div class="card el dots framed" style="--span:4; align-items:center">
+      <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
+      <p class="label card-label">Spark · crosshair · dot grid</p>
+      <svg viewBox="0 0 7 7" width="56" height="56"><use href="#spark"/></svg>
+      <p class="dim" style="font-size:13px; text-align:center">The spark marks something new. One per section, on a corner.</p>
+    </div>
+    <div class="card el" style="--span:4">
+      <p class="label card-label">Status &amp; social</p>
+      <span class="status"><i class="sq"></i>All checks passing</span>
+      <div class="row"><span class="chip c-cyan">gh</span><span class="chip c-pink">x</span><span class="chip c-yellow">rss</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg mid2"><i class="s c-green"></i></span>
+  <span class="seg r"><i class="s c-pink"></i><i class="s c-cyan"></i><i class="xl c-orange"></i></span>
+</div></div>
+
+<!-- ═════════════ 05 ILLUSTRATION ═════════════ -->
+<section class="wrap" id="illustration">
+  <div class="sec-head">
+    <div>
+      <p class="label c-orange"><i class="sq"></i>05 · Illustration</p>
+      <h2 class="serif h1">Pictures made of plates and pixels.</h2>
+    </div>
+    <p class="lede">Two drawing styles. Isometric plates explain how box is built. Pixel fields show what a box is doing. Both use the pillar colors and nothing else.</p>
+  </div>
+
+  <div class="illus">
+    <div class="card iso-wrap">
+      <p class="label card-label">Architecture · plates</p>
+      <svg class="iso" viewBox="0 0 480 440" role="img" aria-label="Three stacked layers: your machine, box core, agents">
+        <defs>
+          <linearGradient id="edgeL" x1="0" x2="1"><stop offset="0" stop-color="#00A6E8"/><stop offset="1" stop-color="#9B1BFF"/></linearGradient>
+          <linearGradient id="edgeR" x1="0" x2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FFE600"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="#3d3d3d" stroke-dasharray="3 4">
+          <path d="M50 109V215M350 109V215M50 229V335M350 229V335"/>
+        </g>
+        <!-- bottom: your machine -->
+        <g>
+          <path d="M50 335 200 410 200 424 50 349Z" fill="#1c1c1c" stroke="#5c5c5c"/>
+          <path d="M350 335 200 410 200 424 350 349Z" fill="#181818" stroke="#5c5c5c"/>
+          <path d="M200 260 350 335 200 410 50 335Z" fill="#1d1d1d" stroke="#5c5c5c"/>
+          <path d="M200 285 300 335 200 385 100 335Z" fill="none" stroke="#3d3d3d" stroke-dasharray="3 4"/>
+        </g>
+        <!-- middle: box core -->
+        <g>
+          <path d="M50 215 200 290 200 304 50 229Z" fill="url(#edgeL)"/>
+          <path d="M350 215 200 290 200 304 350 229Z" fill="url(#edgeR)"/>
+          <g stroke="#ffffff" stroke-opacity=".5"><path d="M66 228v6M72 231v6M78 234v6M84 237v6M90 240v6"/></g>
+          <path d="M200 140 350 215 200 290 50 215Z" fill="#0f0f0f" stroke="#cfcfcf" stroke-opacity=".7"/>
+          <use href="#mark" width="7" height="7" transform="matrix(9 4.5 -9 4.5 200 183.5)"/>
+          <rect x="196" y="153" width="8" height="8" fill="#00A6E8"/><rect x="326" y="211" width="8" height="8" fill="#FF3D7F"/>
+          <rect x="196" y="269" width="8" height="8" fill="#FFE600"/><rect x="66" y="211" width="8" height="8" fill="#9B1BFF"/>
+        </g>
+        <!-- top: agents -->
+        <g>
+          <path d="M50 95 200 170 200 184 50 109Z" fill="#1b1b1b" stroke="#FFE600" stroke-opacity=".8"/>
+          <path d="M350 95 200 170 200 184 350 109Z" fill="#171717" stroke="#FFE600" stroke-opacity=".8"/>
+          <path d="M200 20 350 95 200 170 50 95Z" fill="#1c1c12" fill-opacity=".9" stroke="#FFE600"/>
+          <path d="M200 45 300 95 200 145 100 95Z" fill="none" stroke="#FFE600" stroke-opacity=".35"/>
+          <g fill="#FFE600"><path d="M164 77l14 7-14 7-14-7z" opacity=".55"/><path d="M200 88l14 7-14 7-14-7z"/><path d="M236 99l14 7-14 7-14-7z" opacity=".55"/></g>
+        </g>
+        <!-- labels -->
+        <g font-family="Geist Mono, ui-monospace, monospace" font-size="12" fill="#a3a3a3" letter-spacing="1.2">
+          <path d="M356 95H380M356 215H380M356 335H380" stroke="#3d3d3d"/>
+          <rect x="386" y="91" width="8" height="8" fill="#FFE600"/><text x="400" y="99">AGENTS</text>
+          <rect x="386" y="211" width="8" height="8" fill="#FF7A1A"/><text x="400" y="219">BOX CORE</text>
+          <rect x="386" y="331" width="8" height="8" fill="#737373"/><text x="400" y="339">YOUR BOX</text>
+        </g>
+      </svg>
+      <div class="row" style="justify-content:center; margin-top:8px">
+        <span class="pill c-cyan"><i class="sq"></i>Access</span><span class="pill c-pink"><i class="sq"></i>Dev</span><span class="pill c-yellow"><i class="sq"></i>Agents</span><span class="pill c-purple"><i class="sq"></i>Safety</span>
+      </div>
+    </div>
+
+    <div class="stack" style="--gap:20px">
+      <div class="card pad" style="padding-top:64px">
+        <p class="label card-label"><i class="sq c-green"></i>Agent activity · last 7 days</p>
+        <div style="position:relative">
+          <div class="map" data-activity></div>
+        </div>
+        <div class="legend" style="margin-top:18px">
+          <span><i class="sq" style="--c:var(--cyan-muted)"></i>Box up</span>
+          <span><i class="sq c-yellow"></i>Agent working</span>
+          <span><i class="sq c-purple"></i>Restore point</span>
+          <span><i class="sq" style="--c:var(--ink-3)"></i>Asleep</span>
+        </div>
+      </div>
+      <div class="card pad">
+        <p class="label" style="margin-bottom:18px">Pixel rules</p>
+        <ul class="muted" style="margin:0; padding-left:18px; font-size:14.5px; line-height:1.9">
+          <li>Square cells with a 2–3px radius and a gap of a quarter of a cell.</li>
+          <li>Every color in a field means something. Show a legend.</li>
+          <li>Muted cyan for the background state, so yellow and purple can speak.</li>
+          <li>No gradients across pixels. Brightness steps, not blends.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg r"><i class="s c-green"></i><i class="s c-cyan"></i><i class="s c-orange"></i><i class="l c-pink"></i></span>
+</div></div>
+
+<!-- ═════════════ 06 VOICE ═════════════ -->
+<section class="wrap" id="voice">
+  <div class="sec-head">
+    <div>
+      <p class="label c-green"><i class="sq"></i>06 · Voice</p>
+      <h2 class="serif h1">Say what it does. Then stop.</h2>
+    </div>
+    <p class="lede">box talks like a good README: short, concrete, a little dry. It respects your time, and when something is wrong it hands you the exact command that fixes it.</p>
+  </div>
+
+  <div class="card" style="overflow:hidden">
+    <ol class="rules">
+      <li><span class="n">01</span><b>Lowercase box, always.</b><p>Even at the start of a sentence. Never “Box”, “BOX” or “BoxLinux”.</p></li>
+      <li><span class="n">02</span><b>Concrete beats clever.</b><p>Name the tools, the numbers, the command. “Docker, gh and three agents”, not “a powerful toolkit”.</p></li>
+      <li><span class="n">03</span><b>Give the fix, not the feeling.</b><p>Every error ends with a command someone can paste.</p></li>
+      <li><span class="n">04</span><b>No hype words.</b><p>Skip “revolutionary”, “seamless”, “supercharge”, “next-gen” and “unleash”.</p></li>
+    </ol>
+  </div>
+
+  <div class="voice" style="margin-top:20px">
+    <div class="card say"><span class="badge c-green"><i class="sq"></i>Say</span><p class="q">“box sets up SSH, Docker and three coding agents on any Linux machine. Then it gets out of the way.”</p></div>
+    <div class="card say no"><span class="badge c-pink"><i class="sq"></i>Not</span><p class="q">“Supercharge your AI workflow with a next-gen, cloud-native developer platform.”</p></div>
+    <div class="card say"><span class="badge c-green"><i class="sq"></i>Say</span><p class="q">“Port 3000 isn't open to the internet. To share it with your tailnet, run <code style="color:var(--fg-1)">tailscale serve 3000</code>.”</p></div>
+    <div class="card say no"><span class="badge c-pink"><i class="sq"></i>Not</span><p class="q">“Oops! Something went wrong. Please check your network configuration and try again.”</p></div>
+  </div>
+
+  <div class="card pad" style="margin-top:20px">
+    <p class="label" style="margin-bottom:22px">Taglines · pick one</p>
+    <div class="grid" style="--cols:3; gap:32px">
+      <div><span class="badge c-orange" style="margin-bottom:14px"><i class="sq"></i>Recommended</span><p class="serif" style="font-size:26px; line-height:1.25">Any machine. One command. Ready for agents.</p></div>
+      <div><span class="badge c-fg" style="margin-bottom:14px"><i class="sq"></i>Option</span><p class="serif" style="font-size:26px; line-height:1.25">A home for your coding agents that never sleeps.</p></div>
+      <div><span class="badge c-fg" style="margin-bottom:14px"><i class="sq"></i>Option</span><p class="serif" style="font-size:26px; line-height:1.25">The evening of setup, written down once.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+  <span class="seg r"><i class="l c-purple"></i><i class="s c-pink"></i><i class="s c-yellow"></i></span>
+</div></div>
+
+<!-- ═════════════ 07 APPLIED ═════════════ -->
+<section class="wrap" id="applied">
+  <div class="sec-head">
+    <div>
+      <p class="label c-cyan"><i class="sq"></i>07 · Applied</p>
+      <h2 class="serif h1">What it looks like on the page.</h2>
+    </div>
+    <p class="lede">A first look at the marketing site's hero and the social card, built from the parts above. The site itself comes once the brand is approved.</p>
+  </div>
+
+  <div class="card preview">
+    <div class="preview-bar"><i></i><i></i><i></i><span class="url">box.ommishra.in</span></div>
+    <div class="preview-body dots" style="background-color:var(--ink-1)">
+      <div class="nav" style="height:72px">
+        <svg viewBox="0 0 75.4 20.8" width="84"><use href="#lockup"/></svg>
+        <div class="nav-links"><a>How it works</a><a>Modules</a><a>Docs</a><a>GitHub</a></div>
+        <a class="btn btn-ghost" style="height:38px; font-size:14px">Install</a>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="label c-yellow"><i class="sq"></i>Open source · v0.1</p>
+          <h3 class="serif display">Turn any Linux machine into a box for your agents.</h3>
+          <p class="lede" style="font-size:17px">Bring an old PC, a VM or a $5 VPS. One command installs SSH, Docker, languages and three coding agents, with a firewall that won't lock you out.</p>
+          <div class="row" style="margin-top:30px">
+            <a class="btn btn-primary">Copy install command<span class="tail"><span class="dissolve" data-dissolve></span><svg width="7" height="12"><use href="#px-chev"/></svg></span></a>
+            <a class="btn btn-ghost">Read the docs</a>
+          </div>
+          <div class="row" style="--gap:22px; margin-top:22px; font-size:13px; color:var(--fg-2)">
+            <span class="row c-cyan" style="--gap:8px"><i class="sq"></i>Ubuntu &amp; Debian</span>
+            <span class="row c-pink" style="--gap:8px"><i class="sq"></i>MIT licensed</span>
+            <span class="row c-yellow" style="--gap:8px"><i class="sq"></i>Agent-ready</span>
+          </div>
+        </div>
+        <div class="framed">
+          <span class="cross tl"></span><span class="cross br"></span>
+          <svg class="spark" style="top:-14px; right:-14px; z-index:1" viewBox="0 0 7 7"><use href="#spark"/></svg>
+          <div class="term">
+            <div class="term-head"><span class="label" style="font-size:11px"><i class="sq c-green"></i>dev@box</span><span class="label dim" style="font-size:11px">~</span></div>
+<div class="term-body" style="font-size:12.5px"><span class="p">$</span> <span class="w">box status</span>
+<span class="k c-cyan"></span>access   tailscale up · ssh key-only
+<span class="k c-pink"></span>dev      docker · node · bun · python
+<span class="k c-yellow"></span>agents   claude · codex · opencode
+<span class="k c-purple"></span>safety   firewall on · 12 restore points
+
+<span class="p">$</span> <span class="w">claude</span> <span class="cur"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img class="og" src="social/og.png" alt="Social card: Turn any Linux machine into a box for your agents." style="margin-top:20px">
+</section>
+
+<!-- ═════════════ FOOTER ═════════════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="card foot-card">
+      <div class="foot-top">
+        <div>
+          <svg viewBox="0 0 75.4 20.8" width="104"><use href="#lockup"/></svg>
+          <p class="muted" style="margin-top:22px; font-size:15px">Turn any Linux machine into a remote AI-coding box in one command.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px">
+          <div class="stack" style="--gap:12px"><p class="label c-cyan"><i class="sq"></i>Brand files</p><a href="logo/">Logo</a><a href="tokens.css">Tokens</a><a href="BRAND.md">Guidelines</a></div>
+          <div class="stack" style="--gap:12px"><p class="label c-pink"><i class="sq"></i>Product</p><a href="https://github.com/boxlx/box">Source</a><a href="https://github.com/boxlx/box/blob/main/share/AGENTS.md">Agent guide</a><a href="https://github.com/boxlx/box/tree/main/modules">Modules</a></div>
+          <div class="stack" style="--gap:12px"><p class="label c-yellow"><i class="sq"></i>Status</p><span class="status"><i class="sq"></i>v0.1 · early</span><span class="muted" style="font-size:14px">MIT licensed</span></div>
+        </div>
+      </div>
+      <div class="skyline" data-skyline></div>
+    </div>
+  </div>
+  <div class="corner-px l" data-corner="l"></div>
+  <div class="corner-px r" data-corner="r"></div>
+</footer>
+
+<script>
+// Small, seeded generators, so the pixel art is the same on every load.
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Logo construction grid
+(function () {
+  const el = document.querySelector('[data-construct]'); if (!el) return;
+  const cls = (r, c) => {
+    if (r === 0 && c === 0) return 'c1'; if (r === 0 && c === 6) return 'c2';
+    if (r === 6 && c === 6) return 'c3'; if (r === 6 && c === 0) return 'c4';
+    if (r === 0 || r === 6 || c === 0 || c === 6) return 'f';
+    if ((r === 2 && c === 2) || (r === 3 && c === 3) || (r === 4 && c === 2)) return 'f';
+    if (r === 4 && c === 4) return 'k'; return '';
+  };
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { const b = document.createElement('b'); b.className = cls(r, c); el.appendChild(b); }
+})();
+
+// Pixel dissolve on primary buttons: white cells fading left to right
+document.querySelectorAll('[data-dissolve]').forEach((el, i) => {
+  const rand = rng(11 + i);
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 5; c++) {
+    const b = document.createElement('b');
+    const a = rand() < .55 ? [.07, .13, .2][Math.floor(rand() * 3)] * (1 - c / 8) : 0;
+    b.style.opacity = a.toFixed(3); el.appendChild(b);
+  }
+});
+
+// Agent activity map: box mostly up (muted cyan); a restore point (purple) before each agent run (yellow)
+(function () {
+  const el = document.querySelector('[data-activity]'); if (!el) return;
+  const cols = 28, rows = 7, rand = rng(7);
+  const grid = Array.from({ length: rows }, () => Array(cols).fill('up'));
+  for (let r = 0; r < rows; r++) {
+    let c = Math.floor(rand() * 4);
+    while (c < cols) {
+      if (rand() < .3) { const len = 1 + Math.floor(rand() * 4); grid[r][c] = 'snap'; for (let k = 1; k <= len && c + k < cols; k++) grid[r][c + k] = 'agent'; c += len + 3 + Math.floor(rand() * 6); }
+      else { if (rand() < .3) grid[r][c] = 'off'; c += 1 + Math.floor(rand() * 3); }
+    }
+  }
+  const color = { up: 'var(--cyan-muted)', agent: 'var(--yellow)', snap: 'var(--purple)', off: 'var(--ink-3)' };
+  let tipCell = null;
+  grid.forEach((row, r) => row.forEach((s, c) => {
+    const b = document.createElement('b'); b.style.background = color[s];
+    if (s === 'snap' && r >= 3 && c > 6 && c < 22 && !tipCell) tipCell = b;
+    el.appendChild(b);
+  }));
+  if (tipCell) {
+    requestAnimationFrame(() => {
+      const t = document.createElement('div'); t.className = 'tooltip';
+      t.innerHTML = '<i class="sq c-purple"></i>Restore point · before agent run';
+      const pr = el.parentElement.getBoundingClientRect(), cr = tipCell.getBoundingClientRect();
+      t.style.left = (cr.left - pr.left + cr.width / 2) + 'px'; t.style.top = (cr.top - pr.top) + 'px';
+      tipCell.style.outline = '2px solid #fff'; tipCell.style.outlineOffset = '1px';
+      el.parentElement.appendChild(t);
+    });
+  }
+})();
+
+// Footer skyline: buildings of stacked boxes, white roofs, orange bodies, grey shadows behind
+(function () {
+  const el = document.querySelector('[data-skyline]'); if (!el) return;
+  const cols = 72, rows = 11, rand = rng(42);
+  el.style.setProperty('--scols', cols);
+  const height = Array(cols).fill(0), ghost = Array(cols).fill(0);
+  let c = 0;
+  while (c < cols) {
+    const w = 2 + Math.floor(rand() * 3), h = 3 + Math.floor(rand() * 7);
+    for (let k = 0; k < w && c + k < cols; k++) { height[c + k] = h; ghost[c + k] = h + 1 + Math.floor(rand() * 3); }
+    c += w;
+    const gap = 1 + Math.floor(rand() * 3), low = 1 + Math.floor(rand() * 3);
+    for (let k = 0; k < gap && c + k < cols; k++) { height[c + k] = low; ghost[c + k] = low + Math.floor(rand() * 4); }
+    c += gap;
+  }
+  for (let r = 0; r < rows; r++) for (let x = 0; x < cols; x++) {
+    const b = document.createElement('b'), fromBottom = rows - r;
+    if (fromBottom <= height[x]) {
+      const roof = fromBottom === height[x];
+      b.style.background = roof ? '#ececec' : (rand() < .07 ? '#ececec' : (rand() < .25 ? 'var(--orange-hi)' : 'var(--orange-lo)'));
+    } else if (fromBottom <= Math.min(ghost[x], rows)) { b.style.background = '#2a2a2a'; }
+    el.appendChild(b);
+  }
+})();
+
+// Corner pixel blocks
+(function () {
+  const maps = { l: [['purple', '', ''], ['cyan', 'yellow', '']], r: [['', '', 'pink'], ['', 'cyan', 'purple'], ['yellow', 'pink', 'cyan']] };
+  document.querySelectorAll('[data-corner]').forEach(el => {
+    maps[el.dataset.corner].flat().forEach(c => { const b = document.createElement('b'); if (c) b.style.setProperty('--c', `var(--${c})`); el.appendChild(b); });
+  });
+})();
+</script>
+</body>
+</html>
