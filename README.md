@@ -14,10 +14,33 @@ The site will live at **box.ommishra.in**.
 | `brand/tokens.css` | design tokens (color, type, radius, space) shared by everything |
 | `brand/logo/` | logo files; `build.sh` regenerates them |
 | `brand/social/` | social card (`og.html` is the source, `og.png` the render) |
+| `site/` | the marketing site: Astro, built to static files, served by Cloudflare Workers |
 
-The marketing site gets its own folder once the brand is approved.
+## Site
 
-## Preview
+A one-page static site. [Astro](https://astro.build) renders it at build time,
+and the only script on the page handles the copy buttons. Fonts are
+self-hosted. The colors and type come from `brand/tokens.css`, and the logo
+and social card are copied from `brand/` on every build.
+
+```bash
+cd site
+npm install
+npm run dev       # http://localhost:4321
+npm run preview   # build, then serve dist/ the way Cloudflare will (wrangler dev)
+npm run deploy    # build, then wrangler deploy
+```
+
+It deploys as a Worker with static assets only (`site/wrangler.jsonc`): no
+Worker script, no bindings. `404.astro` becomes the not-found page, and
+`public/_headers` sets the security and cache headers. To serve it on
+box.ommishra.in, uncomment the `routes` entry in `wrangler.jsonc`. That needs
+the ommishra.in zone on the same Cloudflare account.
+
+Sections live in `site/src/components/`. Copy and links to the box repo are in
+the components and `site/src/lib/site.ts`.
+
+## Brand book
 
 ```bash
 python3 -m http.server -d brand 8000   # then open http://localhost:8000

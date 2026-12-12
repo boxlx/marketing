@@ -1,0 +1,43 @@
+---
+import CopyButton from './CopyButton.astro';
+import { REPO } from '../lib/site';
+const faqs = [
+  { c: 'cyan', q: 'What do I need?', a: 'A fresh Ubuntu 24.04+ or Debian 12+ machine you can SSH into, and root. A $5 VPS is plenty.' },
+  { c: 'pink', q: 'Is box a new distro?', a: 'No. It’s an installer and a CLI on top of stock Ubuntu or Debian. There’s nothing exotic to maintain.' },
+  { c: 'yellow', q: 'Which agents come with it?', a: 'Claude Code, Codex and OpenCode, with Gemini CLI as an option. Each one is set up to read the box guide.' },
+  { c: 'purple', q: 'What if an agent breaks something?', a: 'Changes go through box, which records a restore point first. Run <code>sudo box snapshots</code> to see them, and <code>sudo box apply</code> to put the machine back the way box.conf describes it.' },
+  { c: 'green', q: 'Can I run it on a machine I already use?', a: 'It’s built for a fresh install, and it changes SSH, the firewall and users. Try it on a new VM first.' },
+];
+const dots = ['', 'cyan', '', '', 'pink', '', 'yellow', '', 'yellow', '', '', 'cyan', '', '', '', 'pink', '', 'purple', '', '', 'green', '', '', '', 'cyan', '', 'pink', '', '', '', 'yellow', ''];
+---
+<section class="wrap" id="faq">
+  <div class="cta-grid">
+    <div>
+      <p class="label c-yellow"><i class="sq"></i>Get started</p>
+      <h2 class="serif h1" style="margin-top:22px">Ready to give your agents a home?</h2>
+      <p class="lede" style="margin-top:20px">Point box at a fresh machine. A few minutes later you can SSH in from anywhere and start working, with your agents already set up.</p>
+      <div class="row" style="margin:34px 0 24px">
+        <CopyButton seed={23} />
+        <a class="btn btn-ghost" href={REPO}>Star on GitHub</a>
+      </div>
+      <div class="ticks">
+        <span class="c-cyan"><i class="sq"></i>One command</span>
+        <span class="c-pink"><i class="sq"></i>Fails safe</span>
+        <span class="c-yellow"><i class="sq"></i>Undo with restore points</span>
+      </div>
+    </div>
+    <div class="faq-card framed">
+      <svg class="spark" style="top:-14px; right:-14px" viewBox="0 0 7 7" aria-hidden="true"><use href="#spark"/></svg>
+      <div class="card faq" style="overflow:hidden">
+        <div class="faq-head"><h3 class="serif h3" style="font-size:26px">Quick answers</h3><span class="label dim">FAQ</span></div>
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary><i class={`sq c-${f.c}`}></i>{f.q}</summary>
+            <p set:html={f.a} />
+          </details>
+        ))}
+      </div>
+      <div class="pixel-dots" aria-hidden="true">{dots.map((c) => <b style={c ? `--c:var(--${c})` : undefined}></b>)}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+---
+import { INSTALL_CMD, repo, tree } from '../lib/site';
+---
+<section class="wrap" id="install">
+  <div class="sec-head">
+    <div>
+      <p class="label slash">Install</p>
+      <h2 class="serif h1">Three ways in. One box at the end.</h2>
+    </div>
+    <div style="display:flex; justify-content:flex-end">
+      <a class="btn btn-ghost" href={repo('README.md') + '#install'}>Install guide <svg width="7" height="12" aria-hidden="true"><use href="#px-chev"/></svg></a>
+    </div>
+  </div>
+
+  <div class="plans">
+    <article class="card plan">
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#0d7fb0" stroke-dasharray="5 6">
+            <circle cx="270" cy="-10" r="70"/><circle cx="270" cy="-10" r="120"/><circle cx="270" cy="-10" r="172"/>
+          </g>
+          <rect x="135" y="114" width="10" height="10" rx="2" fill="#00A6E8"/>
+          <rect x="331" y="85" width="7" height="7" rx="1.5" fill="#FFE600"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3 class="serif name">Any machine</h3>
+        <div class="price"><span class="serif">curl</span><span class="mono">/ one line</span></div>
+        <p class="for">A fresh Ubuntu 24.04+ or Debian 12+ box: VPS, VM or old PC.</p>
+        <ul>
+          <li class="c-cyan"><i class="sq"></i>Imports your SSH keys from GitHub</li>
+          <li class="c-cyan"><i class="sq"></i>Joins your tailnet with an auth key</li>
+          <li class="c-cyan"><i class="sq"></i>Every option is optional</li>
+        </ul>
+        <code class="cmd">{INSTALL_CMD}</code>
+        <button class="link c-cyan" type="button" data-copy={INSTALL_CMD} style="background:none;border:0;padding:0;font:inherit;font-weight:500;cursor:pointer"><span class="btn-text">Copy command</span><svg><use href="#px-arrow"/></svg></button>
+      </div>
+    </article>
+
+    <article class="card plan">
+      <span class="badge solid">Easiest</span>
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice">
+          <circle cx="160" cy="112" r="74" fill="none" stroke="#c0601f" stroke-dasharray="5 6"/>
+          <circle cx="222" cy="112" r="74" fill="none" stroke="#c23a68" stroke-dasharray="5 6"/>
+          <rect x="186" y="47" width="10" height="10" rx="2" fill="#FF3D7F"/>
+          <rect x="186" y="167" width="10" height="10" rx="2" fill="#FF7A1A"/>
+          <rect x="187" y="108" width="7" height="7" rx="1.5" fill="#FFE600"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3 class="serif name">A new VPS</h3>
+        <div class="price"><span class="serif">cloud-init</span><span class="mono">/ user data</span></div>
+        <p class="for">Paste one file when you create the server. It’s a box on first boot.</p>
+        <ul>
+          <li class="c-orange"><i class="sq"></i>Hetzner, DigitalOcean, AWS and more</li>
+          <li class="c-orange"><i class="sq"></i>No SSH-ing in to install</li>
+          <li class="c-orange"><i class="sq"></i>Same options as the one-liner</li>
+        </ul>
+        <a class="link c-orange" href={repo('cloud-init/user-data.yaml')}>Get user-data.yaml<svg><use href="#px-arrow"/></svg></a>
+      </div>
+    </article>
+
+    <article class="card plan">
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMid slice">
+          <path d="M90 60 300 40 175 115Z M175 115 240 165" fill="none" stroke="#b8a400" stroke-dasharray="5 6"/>
+          <path d="M20 90C80 100 120 150 130 230" fill="none" stroke="#6b6400" stroke-dasharray="5 6"/>
+          <rect x="85" y="55" width="8" height="8" rx="1.5" fill="#00A6E8"/>
+          <rect x="295" y="35" width="10" height="10" rx="2" fill="#FF7A1A"/>
+          <rect x="236" y="161" width="7" height="7" rx="1.5" fill="#FF3D7F"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h3 class="serif name">A bare PC</h3>
+        <div class="price"><span class="serif">ISO</span><span class="mono">/ usb stick · experimental</span></div>
+        <p class="for">An unattended installer built from the Ubuntu Server ISO.</p>
+        <ul>
+          <li class="c-yellow"><i class="sq"></i>Wipes the disk, so pick the right one</li>
+          <li class="c-yellow"><i class="sq"></i>btrfs, so snapshots work</li>
+          <li class="c-yellow"><i class="sq"></i>Finishes setting up on first boot</li>
+        </ul>
+        <a class="link c-yellow" href={tree('iso')}>Build the ISO<svg><use href="#px-arrow"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>

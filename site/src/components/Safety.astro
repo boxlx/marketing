@@ -1,0 +1,49 @@
+---
+import PixelMap from './PixelMap.astro';
+---
+<section class="wrap" id="safety">
+  <div class="sec-head">
+    <div>
+      <p class="label c-purple"><i class="sq"></i>Safety</p>
+      <h2 class="serif h1">Built so it can’t lock you out.</h2>
+    </div>
+    <p class="lede">A remote box is only useful if you can always get back in. Every change to SSH, the firewall or the network fails safe, and every change of any kind gets a restore point first.</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <p class="label c-cyan"><i class="sq"></i>Firewall</p>
+      <p class="q">The internet reaches SSH and mosh. Your tailnet reaches everything.</p>
+      <p class="note">Docker-published ports follow the same rule.</p>
+    </div>
+    <div>
+      <p class="label c-pink"><i class="sq"></i>SSH</p>
+      <p class="q">Password login stays on until you have a key. Then it’s key-only.</p>
+      <p class="note"><code>sshd -t</code> runs before every reload.</p>
+    </div>
+    <div>
+      <p class="label c-purple"><i class="sq"></i>Restore points</p>
+      <p class="q">box records a restore point before and after it changes anything.</p>
+      <p class="note">btrfs snapshots via snapper · /etc history via etckeeper</p>
+    </div>
+  </div>
+
+  <div class="card safety-map">
+    <div>
+      <p class="label card-label"><i class="sq c-green"></i>A week on a box</p>
+      <PixelMap cols={28} rows={7} seed={7} tip="Restore point · before an agent run" />
+      <div class="legend" style="margin-top:18px">
+        <span><i class="sq" style="--c:var(--cyan-muted)"></i>Box up</span>
+        <span><i class="sq c-yellow"></i>Agent working</span>
+        <span><i class="sq c-purple"></i>Restore point</span>
+        <span><i class="sq" style="--c:#3a3a3a"></i>Asleep</span>
+      </div>
+    </div>
+    <div>
+      <span class="status"><i class="sq"></i>Unattended security updates</span>
+      <span class="status"><i class="sq"></i><code>box apply</code> fixes drift</span>
+      <span class="status"><i class="sq"></i>Tailscale key never written to disk</span>
+      <span class="status"><i class="sq"></i>Tested on real VMs in CI</span>
+    </div>
+  </div>
+</section>

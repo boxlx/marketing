@@ -1,0 +1,20 @@
+---
+import { activity } from '../lib/pixels';
+interface Props { cols?: number; rows?: number; seed?: number; you?: boolean; tip?: string; tipKind?: 'snap' | 'you' | 'agent' }
+const { cols = 28, rows = 7, seed = 7, you = false, tip, tipKind = 'snap' } = Astro.props;
+const grid = activity(cols, rows, seed, you);
+// Put the tooltip on a matching cell in the middle of the field.
+let hl: [number, number] | null = null;
+if (tip) for (let r = 2; r < rows && !hl; r++) for (let c = Math.floor(cols * .3); c < cols * .7; c++) if (grid[r][c] === tipKind) { hl = [r, c]; break; }
+const tipColor = { snap: 'c-purple', you: 'c-pink', agent: 'c-yellow' }[tipKind];
+---
+<div style="position:relative">
+  <div class="map" style={`--cols:${cols}`} aria-hidden="true">
+    {grid.flatMap((row, r) => row.map((s, c) => <b class={hl && hl[0] === r && hl[1] === c ? `${s} hl` : s}></b>))}
+  </div>
+  {tip && hl && (
+    <div class="tip" style={`left:${((hl[1] + .5) / cols) * 100}%; top:${(hl[0] / rows) * 100}%`}>
+      <i class={`sq ${tipColor}`}></i>{tip}
+    </div>
+  )}
+</div>

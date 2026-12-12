@@ -1,0 +1,64 @@
+---
+const items = [
+  { n: '01', name: 'Access', c: 'cyan', text: 'OpenSSH (key-only once you have a key), mosh, tmux and Tailscale.' },
+  { n: '02', name: 'Docker', c: 'pink', text: 'Docker Engine and compose. Published ports stay off the internet.' },
+  { n: '03', name: 'Dev tools', c: 'pink', text: 'git, gh, build-essential, ripgrep, fd, fzf, jq, bat and btop.' },
+  { n: '04', name: 'Languages', c: 'pink', text: 'mise, with node, bun and python by default. Anything mise supports.' },
+  { n: '05', name: 'Agents', c: 'yellow', text: 'Claude Code, Codex and OpenCode, each set up to read the box guide.' },
+  { n: '06', name: 'Safety', c: 'purple', text: 'A firewall, unattended security updates and a history of /etc.' },
+  { n: '07', name: 'Snapshots', c: 'purple', text: 'Restore points before and after every change, on btrfs via snapper.' },
+  { n: '08', name: 'One file', c: 'fg', text: '/etc/box/box.conf describes the machine. Anything else is a module.' },
+];
+---
+<section class="wrap" id="get">
+  <div class="get">
+    <div class="card get-art framed">
+      <span class="cross tr"></span>
+      <p class="label card-label">The box, in layers</p>
+      <svg class="spark" style="top:-14px; left:-14px" viewBox="0 0 7 7" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="iso" viewBox="0 0 520 440" role="img" aria-label="Three stacked layers: your machine at the bottom, box core in the middle, agents on top.">
+        <defs>
+          <linearGradient id="edgeL" x1="0" x2="1"><stop offset="0" stop-color="#00A6E8"/><stop offset="1" stop-color="#9B1BFF"/></linearGradient>
+          <linearGradient id="edgeR" x1="0" x2="1"><stop offset="0" stop-color="#FF3D7F"/><stop offset="1" stop-color="#FFE600"/></linearGradient>
+        </defs>
+        <path d="M50 109V215M350 109V215M50 229V335M350 229V335" fill="none" stroke="#3d3d3d" stroke-dasharray="3 4"/>
+        <path d="M50 335 200 410 200 424 50 349Z" fill="#1c1c1c" stroke="#5c5c5c"/>
+        <path d="M350 335 200 410 200 424 350 349Z" fill="#181818" stroke="#5c5c5c"/>
+        <path d="M200 260 350 335 200 410 50 335Z" fill="#1d1d1d" stroke="#5c5c5c"/>
+        <path d="M200 285 300 335 200 385 100 335Z" fill="none" stroke="#3d3d3d" stroke-dasharray="3 4"/>
+        <path d="M50 215 200 290 200 304 50 229Z" fill="url(#edgeL)"/>
+        <path d="M350 215 200 290 200 304 350 229Z" fill="url(#edgeR)"/>
+        <path d="M66 228v6M72 231v6M78 234v6M84 237v6M90 240v6" stroke="#fff" stroke-opacity=".5"/>
+        <path d="M200 140 350 215 200 290 50 215Z" fill="#0f0f0f" stroke="#cfcfcf" stroke-opacity=".7"/>
+        <use href="#mark" width="7" height="7" transform="matrix(9 4.5 -9 4.5 200 183.5)"/>
+        <rect x="196" y="153" width="8" height="8" fill="#00A6E8"/><rect x="326" y="211" width="8" height="8" fill="#FF3D7F"/>
+        <rect x="196" y="269" width="8" height="8" fill="#FFE600"/><rect x="66" y="211" width="8" height="8" fill="#9B1BFF"/>
+        <path d="M50 95 200 170 200 184 50 109Z" fill="#1b1b1b" stroke="#FFE600" stroke-opacity=".8"/>
+        <path d="M350 95 200 170 200 184 350 109Z" fill="#171717" stroke="#FFE600" stroke-opacity=".8"/>
+        <path d="M200 20 350 95 200 170 50 95Z" fill="#1c1c12" fill-opacity=".9" stroke="#FFE600"/>
+        <path d="M200 45 300 95 200 145 100 95Z" fill="none" stroke="#FFE600" stroke-opacity=".35"/>
+        <g fill="#FFE600"><path d="M164 77l14 7-14 7-14-7z" opacity=".55"/><path d="M200 88l14 7-14 7-14-7z"/><path d="M236 99l14 7-14 7-14-7z" opacity=".55"/></g>
+        <g font-family="Geist Mono Variable, Geist Mono, monospace" font-size="12" fill="#a3a3a3" letter-spacing="1.2">
+          <path d="M356 95H380M356 215H380M356 335H380" stroke="#3d3d3d"/>
+          <rect x="386" y="91" width="8" height="8" fill="#FFE600"/><text x="400" y="99">AGENTS</text>
+          <rect x="386" y="211" width="8" height="8" fill="#FF7A1A"/><text x="400" y="219">BOX CORE</text>
+          <rect x="386" y="331" width="8" height="8" fill="#737373"/><text x="400" y="339">YOUR MACHINE</text>
+        </g>
+      </svg>
+      <div class="row" style="justify-content:center; margin-top:12px">
+        <span class="pill c-cyan"><i class="sq"></i>Access</span><span class="pill c-pink"><i class="sq"></i>Dev</span><span class="pill c-yellow"><i class="sq"></i>Agents</span><span class="pill c-purple"><i class="sq"></i>Safety</span>
+      </div>
+    </div>
+
+    <div>
+      <span class="seg" aria-hidden="true"><i class="s c-cyan"></i><i class="s c-pink"></i><i class="m c-yellow"></i><i class="l c-purple"></i></span>
+      <h2 class="serif h1" style="margin-top:26px">Everything a remote coding box needs. Nothing else.</h2>
+      <p class="lede" style="margin-top:20px">No desktop, no theme, no dotfiles war. box sits on stock Ubuntu or Debian, so vendor packages, Docker, CUDA and cloud images just work.</p>
+      <ol class="zig">
+        {items.map((it) => (
+          <li><span class={`pill c-${it.c}`}><i class="sq"></i><span class="n">{it.n}</span>{it.name}</span><p>{it.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

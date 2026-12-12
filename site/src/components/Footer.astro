@@ -1,0 +1,46 @@
+---
+import { skyline } from '../lib/pixels';
+import { INSTALL_CMD, REPO, repo, tree, VERSION } from '../lib/site';
+const cols = 72, rows = 11;
+const city = skyline(cols, rows);
+const corners = { l: ['purple', '', '', 'cyan', 'yellow', ''], r: ['', '', 'pink', '', 'cyan', 'purple', 'yellow', 'pink', 'cyan'] };
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <div class="card foot-card">
+      <div class="foot-grid">
+        <div>
+          <svg viewBox="0 0 75.4 20.8" width="104" role="img" aria-label="box"><use href="#lockup"/></svg>
+          <p class="muted" style="margin-top:22px; font-size:15px; max-width:26em">Turn any Linux machine into a remote AI-coding box in one command. Then it gets out of the way.</p>
+        </div>
+        <div>
+          <p class="label">Install</p>
+          <h3 class="serif h3" style="font-size:30px; margin-top:16px">One line. Any fresh machine.</h3>
+          <div class="foot-install">
+            <code>{INSTALL_CMD}</code>
+            <button class="btn btn-ghost" type="button" data-copy={INSTALL_CMD}><span class="btn-text">Copy</span></button>
+          </div>
+        </div>
+        <div class="row2">
+          <p class="label">Source</p>
+          <p class="muted" style="margin-top:22px; font-size:15px">MIT licensed. Written for humans and coding agents alike.</p>
+          <a class="link c-cyan" style="margin-top:18px" href={REPO}>github.com/boxlx/box<svg><use href="#px-arrow"/></svg></a>
+        </div>
+        <div class="row2 foot-cols">
+          <div><p class="label c-cyan"><i class="sq"></i>Product</p><ul><li><a href="#how">How it works</a></li><li><a href="#get">What you get</a></li><li><a href="#safety">Safety</a></li><li><a href="#install">Install</a></li></ul></div>
+          <div><p class="label c-pink"><i class="sq"></i>Docs</p><ul><li><a href={repo('README.md')}>README</a></li><li><a href={repo('share/AGENTS.md')}>Agent guide</a></li><li><a href={repo('share/box.conf')}>box.conf</a></li><li><a href={tree('docs/decisions')}>Decisions</a></li></ul></div>
+          <div><p class="label c-yellow"><i class="sq"></i>Build</p><ul><li><a href={tree('modules')}>Modules</a></li><li><a href={repo('modules/_template.sh')}>Write a module</a></li><li><a href={repo('AGENTS.md')}>Contributing</a></li><li><a href={`${REPO}/issues`}>Issues</a></li></ul></div>
+          <div><p class="label c-purple"><i class="sq"></i>Project</p><ul><li><a href={repo('README.md') + '#roadmap'}>Roadmap</a></li><li><a href={repo('LICENSE')}>License</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <div>© {year} box contributors</div>
+        <div><span class="status"><i class="sq"></i>{VERSION} · early, tested in CI on Ubuntu and Debian</span><a class="chip c-cyan" href={REPO} aria-label="GitHub">gh</a></div>
+      </div>
+      <div class="skyline" style={`--cols:${cols}`} aria-hidden="true">{city.map((c) => <b style={c ? `background:${c}` : undefined}></b>)}</div>
+    </div>
+  </div>
+  <div class="corner-px l" aria-hidden="true">{corners.l.map((c) => <b style={c ? `--c:var(--${c})` : undefined}></b>)}</div>
+  <div class="corner-px r" aria-hidden="true">{corners.r.map((c) => <b style={c ? `--c:var(--${c})` : undefined}></b>)}</div>
+</footer>

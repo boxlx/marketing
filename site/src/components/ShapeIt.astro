@@ -1,0 +1,33 @@
+---
+import { repo, tree } from '../lib/site';
+---
+<section class="wrap">
+  <div class="shape">
+    <div>
+      <p class="label c-yellow"><i class="sq"></i>Made to be changed by AI</p>
+      <h2 class="serif h1" style="margin-top:22px">Reshape it by asking your agent.</h2>
+      <p class="lede" style="margin-top:20px">The whole machine is one short config file plus modules written in readable bash. Agents get a guide to the box, so “add Redis and Go to this box” is a single prompt, and the change is recorded and can be undone.</p>
+      <div class="mods">
+        <span class="pill c-pink"><i class="sq"></i>postgres</span>
+        <span class="pill c-pink"><i class="sq"></i>redis</span>
+        <span class="pill c-pink"><i class="sq"></i>zellij</span>
+        <span class="pill c-dim"><i class="sq"></i>your own module</span>
+      </div>
+      <div class="row" style="--gap:28px">
+        <a class="link c-yellow" href={repo('share/AGENTS.md')}>Read the agent guide<svg><use href="#px-arrow"/></svg></a>
+        <a class="link c-pink" href={tree('modules')}>Browse modules<svg><use href="#px-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="box commands: status, add, config set, snapshot, apply and update.">
+      <div class="term-head"><span class="label"><i class="sq c-green"></i>dev@box</span><span class="label dim">box help</span></div>
+<pre class="term-body"><span class="p">$</span> <span class="w">box status</span>                 <span class="d"># what's installed and running</span>
+<span class="p">$</span> <span class="w">box modules</span>                <span class="d"># what you can add</span>
+<span class="p">$</span> <span class="w">sudo box add postgres</span>      <span class="d"># install a module</span>
+<span class="p">$</span> <span class="w">sudo box config set</span> \
+    <span class="w">BOX_LANGS</span> "node@lts go@latest"
+<span class="p">$</span> <span class="w">sudo box apply</span>             <span class="d"># match box.conf</span>
+<span class="p">$</span> <span class="w">sudo box snapshot</span> "note"    <span class="d"># restore point</span>
+<span class="p">$</span> <span class="w">sudo box update</span>            <span class="d"># OS, languages, agents</span></pre>
+    </div>
+  </div>
+</section>

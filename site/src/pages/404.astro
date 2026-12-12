@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Not found · box">
+  <Header />
+  <main class="wrap" style="min-height:70vh; display:grid; place-items:center; text-align:center">
+    <div>
+      <svg viewBox="0 0 7 7" width="84" height="84" aria-hidden="true" style="--mark-cursor:var(--pink)"><use href="#mark"/></svg>
+      <p class="label" style="margin-top:28px">404</p>
+      <h1 class="serif h1" style="margin-top:16px">No such page on this box.</h1>
+      <p class="lede" style="margin:16px auto 32px">The link may be old. The front page has everything.</p>
+      <a class="btn btn-ghost" href="/">Back to the front page</a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,14 @@
+---
+// Full-width dashed rule with crosshairs and segmented color bars at the content edges.
+type Seg = [size: 's' | 'm' | 'l' | 'xl', color: string];
+interface Props { left?: Seg[]; right?: Seg[]; a?: Seg[]; b?: Seg[] }
+const P: Seg[] = [['s', 'cyan'], ['s', 'pink'], ['m', 'yellow'], ['l', 'purple']];
+const { left = P, right = [['s', 'green'], ['s', 'cyan'], ['s', 'orange'], ['l', 'pink']], a, b } = Astro.props;
+---
+<div class="rule" aria-hidden="true"><div class="wrap">
+  <span class="cross l"></span><span class="cross r"></span>
+  <span class="seg">{left.map(([s, c]) => <i class={`${s} c-${c}`}></i>)}</span>
+  {a && <span class="seg a">{a.map(([s, c]) => <i class={`${s} c-${c}`}></i>)}</span>}
+  {b && <span class="seg b">{b.map(([s, c]) => <i class={`${s} c-${c}`}></i>)}</span>}
+  <span class="seg r">{right.map(([s, c]) => <i class={`${s} c-${c}`}></i>)}</span>
+</div></div>

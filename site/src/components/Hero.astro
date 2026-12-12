@@ -1,0 +1,45 @@
+---
+import CopyButton from './CopyButton.astro';
+import { REPO, VERSION } from '../lib/site';
+---
+<section class="wrap">
+  <div class="hero">
+    <div>
+      <p class="label c-yellow"><i class="sq"></i>Open source · {VERSION}</p>
+      <h1 class="serif display">Turn any Linux machine into a box for your agents.</h1>
+      <p class="lede">Bring an old PC, a VM or a $5 VPS. One command sets up SSH, Docker, languages and three coding agents, behind a firewall that won’t lock you out.</p>
+      <div class="row cta">
+        <CopyButton />
+        <a class="btn btn-ghost" href={REPO}>View on GitHub</a>
+      </div>
+      <div class="ticks">
+        <span class="c-cyan"><i class="sq"></i>Ubuntu and Debian</span>
+        <span class="c-pink"><i class="sq"></i>MIT licensed</span>
+        <span class="c-yellow"><i class="sq"></i>Built for coding agents</span>
+      </div>
+    </div>
+    <div class="framed hero-term">
+      <span class="cross tl"></span><span class="cross br"></span>
+      <svg class="spark" style="top:-14px; right:-14px" viewBox="0 0 7 7" aria-hidden="true"><use href="#spark"/></svg>
+      <div class="term" role="img" aria-label="A terminal: box status shows access, dev, agents and safety all set up, then claude starts.">
+        <div class="term-head"><span class="label"><i class="sq c-green"></i>dev@box</span><span class="label dim">ssh · mosh</span></div>
+<pre class="term-body"><span class="d">you@laptop</span> <span class="p">$</span> <span class="w">ssh dev@box</span>
+<span class="d">dev@box</span> <span class="p">$</span> <span class="w">box status</span>
+
+<span class="k c-cyan"></span><span class="w">access </span>  tailscale up · ssh key-only · mosh
+<span class="k c-pink"></span><span class="w">dev    </span>  docker · gh · node · bun · python
+<span class="k c-yellow"></span><span class="w">agents </span>  claude · codex · opencode
+<span class="k c-purple"></span><span class="w">safety </span>  firewall on · 12 restore points
+
+<span class="d">dev@box</span> <span class="p">$</span> <span class="w">claude</span> <span class="cur"></span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat c-cyan"><div class="n">1<small>command</small></div><p>to set the whole machine up</p></div>
+    <div class="stat c-pink"><div class="n">2<small>distros</small></div><p>Ubuntu 24.04+ and Debian 12+</p></div>
+    <div class="stat c-yellow"><div class="n">3<small>agents</small></div><p>ready on your first login</p></div>
+    <div class="stat c-purple"><div class="n">1<small>file</small></div><p>describes the whole box</p></div>
+  </div>
+</section>

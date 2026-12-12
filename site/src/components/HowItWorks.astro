@@ -1,0 +1,115 @@
+---
+import PixelMap from './PixelMap.astro';
+const machines = [
+  { name: 'Old PC', c: 'cyan', x: 19, y: 25 },
+  { name: 'Cloud VM', c: 'pink', x: 17, y: 70 },
+  { name: '$5 VPS', c: 'yellow', x: 81, y: 25 },
+  { name: 'Bare metal', c: 'purple', x: 83, y: 70 },
+];
+const setup = [
+  { c: 'cyan', name: 'Access', what: 'openssh · mosh · tailscale', state: 'Done', sc: 'cyan' },
+  { c: 'pink', name: 'Dev', what: 'docker · gh · mise · node', state: 'Done', sc: 'pink' },
+  { c: 'yellow', name: 'Agents', what: 'claude · codex · opencode', state: 'Installing', sc: 'yellow' },
+];
+---
+<section id="how">
+  <div class="notch">
+    <svg class="frame" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#2e2e2e" vector-effect="non-scaling-stroke">
+        <path vector-effect="non-scaling-stroke" d="M0 40H330C352 40 356 6 382 6H618C644 6 648 40 670 40H1000"/>
+        <path vector-effect="non-scaling-stroke" d="M0 262H330C352 262 356 294 382 294H618C644 294 648 262 670 262H1000"/>
+      </g>
+      <g fill="none" stroke="#3a3a3a" stroke-dasharray="3 5">
+        <path vector-effect="non-scaling-stroke" d="M0 30H322C344 30 348 -4 374 -4H626C652 -4 656 30 678 30H1000"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="sec-head center">
+        <p class="label">How it works</p>
+        <h2 class="serif h1" style="margin-top:20px">From a bare machine to an agent prompt in four steps.</h2>
+        <p class="lede">One command does the setup. Your agent does the rest.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="steps">
+      <article class="card step" style="--span:7">
+        <div class="art dots">
+          <svg class="wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {machines.map((m) => (
+              <line x1={m.x} y1={m.y} x2="50" y2="46" stroke={`var(--${m.c})`} stroke-opacity=".55" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>
+            ))}
+          </svg>
+          {machines.map((m) => <span class={`pill node c-${m.c}`} style={`left:${m.x}%; top:${m.y}%`}><i class="sq"></i>{m.name}</span>)}
+          <div class="hub">
+            <img src="/box-app-icon-orange.svg" alt="" width="76" height="76">
+            <span class="badge c-green"><i class="sq"></i>Ready</span>
+          </div>
+        </div>
+        <div class="txt">
+          <p class="label c-cyan"><i class="sq"></i>Step 01</p>
+          <h3 class="serif h3">Bring any machine</h3>
+          <p>An old PC, a VM or a $5 VPS. If it runs Ubuntu 24.04+ or Debian 12+, it can be a box.</p>
+        </div>
+      </article>
+
+      <article class="card step" style="--span:5">
+        <div class="art">
+          <span class="glow c-pink" style="left:20%; top:-20%"></span>
+          <div class="stack-cards">
+            {setup.map((s, i) => (
+              <div class={`mini c-${s.c}`} style={`--i:${i}; left:${22 + i * 30}px; top:${26 + i * 72}px; opacity:${i === 2 ? .6 : 1}; z-index:${3 - i}`}>
+                <span class="ico"><i class="sq"></i></span>
+                <span><b>{s.name}</b><small>{s.what}</small></span>
+                <span class={`badge c-${s.sc}`}><i class="sq"></i>{s.state}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="txt">
+          <p class="label c-pink"><i class="sq"></i>Step 02</p>
+          <h3 class="serif h3">Run one command</h3>
+          <p>box installs a small, boring core: access, dev tools, languages, agents and safety. Then it gets out of the way.</p>
+        </div>
+      </article>
+
+      <article class="card step" style="--span:5">
+        <div class="art" style="padding:56px 26px 0">
+          <span class="glow c-pink" style="right:-10%; top:10%"></span>
+          <PixelMap cols={20} rows={6} seed={3} you tip="You · mosh from your phone" tipKind="you" />
+          <div class="legend" style="margin-top:16px">
+            <span><i class="sq" style="--c:var(--cyan-muted)"></i>Box up</span>
+            <span><i class="sq c-pink"></i>You</span>
+            <span><i class="sq c-yellow"></i>Agent</span>
+            <span><i class="sq c-purple"></i>Restore point</span>
+          </div>
+        </div>
+        <div class="txt">
+          <p class="label c-yellow"><i class="sq"></i>Step 03</p>
+          <h3 class="serif h3">SSH in from anywhere</h3>
+          <p>Tailscale puts the box on your private network. mosh keeps your session alive when the laptop sleeps or the train loses signal.</p>
+        </div>
+      </article>
+
+      <article class="card step" style="--span:7">
+        <div class="art dots chat">
+          <p class="ask"><span class="who">You, to your agent</span>“Set up Postgres and a Rails env.”</p>
+          <div class="did">
+            <span class="label c-yellow"><i class="sq"></i>Agent ran</span>
+            <span style="color:var(--orange)">$</span> sudo box snapshot "before rails"<br>
+            <span style="color:var(--orange)">$</span> sudo box add postgres<br>
+            <span style="color:var(--orange)">$</span> sudo box apply<br>
+            <span style="color:var(--green)">✓</span> <span style="color:var(--fg-1)">recorded in box.conf</span>
+          </div>
+          <svg class="spark" style="left:46%; top:46%" viewBox="0 0 7 7" aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+        <div class="txt">
+          <p class="label c-purple"><i class="sq"></i>Step 04</p>
+          <h3 class="serif h3">Reshape it by asking</h3>
+          <p>Agents read the box guide and make changes through box, so every change is written down and has a restore point.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

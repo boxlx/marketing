@@ -1,0 +1,14 @@
+---
+// The orange button: copies the install command. One per screen.
+import { dissolve } from '../lib/pixels';
+import { INSTALL_CMD } from '../lib/site';
+interface Props { label?: string; seed?: number; text?: string }
+const { label = 'Copy install command', seed = 11, text = INSTALL_CMD } = Astro.props;
+---
+<button class="btn btn-primary" type="button" data-copy={text} aria-label={`${label}: ${text}`}>
+  <span class="btn-text">{label}</span>
+  <span class="tail" aria-hidden="true">
+    <span class="dissolve">{dissolve(seed).map((o) => <b style={`opacity:${o.toFixed(3)}`}></b>)}</span>
+    <svg width="7" height="12"><use href="#px-chev"/></svg>
+  </span>
+</button>
