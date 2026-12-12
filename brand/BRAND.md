@@ -65,7 +65,7 @@ cyan, pink, yellow, purple.
 
 | Family | Job | Rules |
 |---|---|---|
-| **Newsreader** | headlines, quotes, big words | weight 400, never bold; tracking −2.2% |
+| **Newsreader** | headlines, quotes, big words | weight 330, optical size 24 (`opsz` fixed, not auto); tracking −2.5%; never bold |
 | **Inter** | body and UI | 400 body (16–18/1.6), 500 for buttons and links |
 | **Geist Mono** | labels, numbers, commands | labels 12px, uppercase, +14% tracking; stats 56px, −4% |
 

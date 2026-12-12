@@ -34,6 +34,11 @@
   /* ── Type ───────────────────────────────────────────────────── */
   --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;   /* headlines, quotes */
   --font-sans:  "Inter", ui-sans-serif, system-ui, sans-serif;     /* UI, body */
+  /* Newsreader is tuned light and at a mid optical size to match the reference
+     headline face: thin strokes, low contrast. Don't use 400 or the 72 display cut. */
+  --serif-weight: 330;
+  --serif-opsz: 24;
+  --serif-tracking: -0.025em;
   --font-mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; /* labels, numbers, commands */
 
   --text-display: clamp(48px, 6.2vw, 80px);
