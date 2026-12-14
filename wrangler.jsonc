@@ -1,0 +1,18 @@
+// Cloudflare Workers Builds deploys from the repo root, so this config builds the
+// Astro site in site/ and serves site/dist. Keep it in step with site/wrangler.jsonc,
+// which `npm run deploy` inside site/ uses.
+{
+  "$schema": "./site/node_modules/wrangler/config-schema.json",
+  "name": "box-marketing",
+  "compatibility_date": "2026-12-12",
+  // Runs before every deploy, including the ones Workers Builds starts on a push to main.
+  "build": { "command": "npm ci && npm run build", "cwd": "site" },
+  // Static assets only: no "main", so no Worker code runs and requests are free.
+  "assets": {
+    "directory": "./site/dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "box.ommishra.in", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}
