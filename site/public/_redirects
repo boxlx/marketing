@@ -1,0 +1,3 @@
+# Workers static assets reads this file. https://developers.cloudflare.com/workers/static-assets/redirects/
+# The install command on the page points here, so it always gets the latest release.
+/install.sh https://github.com/boxlx/box/releases/latest/download/install.sh 302

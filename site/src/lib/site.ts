@@ -1,10 +1,11 @@
 // Facts the page repeats. Change them here, not in the components.
-export const INSTALL_URL = 'https://raw.githubusercontent.com/boxlx/box/main/install.sh';
-export const INSTALL_CMD = `curl -fsSL ${INSTALL_URL} | sudo bash`;
+// box.ommishra.in/install.sh redirects to the latest release's install.sh (public/_redirects).
+export const INSTALL_URL = 'https://box.ommishra.in/install.sh';
+export const INSTALL_CMD = `curl -fsSL ${INSTALL_URL} | sh`;
 export const REPO = 'https://github.com/boxlx/box';
 export const repo = (path = '') => (path ? `${REPO}/blob/main/${path}` : REPO);
 export const tree = (path: string) => `${REPO}/tree/main/${path}`;
-export const VERSION = 'v0.1';
+export const VERSION = 'v0.1.0';
 
 // Star count, read once at build time so the page needs no script for it.
 // Set GITHUB_TOKEN to avoid the unauthenticated rate limit. Returns null if

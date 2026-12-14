@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-bar">
         <div>© {year} box contributors</div>
-        <div><span class="status"><i class="sq"></i>{VERSION} · early, tested in CI on Ubuntu and Debian</span><a class="chip c-cyan" href={REPO} aria-label="box on GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#gh"/></svg></a></div>
+        <div><span class="status"><i class="sq"></i>{VERSION} · tested in CI on Ubuntu and Debian</span><a class="chip c-cyan" href={REPO} aria-label="box on GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#gh"/></svg></a></div>
       </div>
       <div class="skyline" style={`--cols:${cols}`} aria-hidden="true">
         {city.map((c, i) => c ? <b class={`dith d${(i * 7 + (i % cols) * 3) % 4 + 1}`} style={`--dc:${c}`}></b> : <b></b>)}
