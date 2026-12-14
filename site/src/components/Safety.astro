@@ -33,10 +33,10 @@ import PixelMap from './PixelMap.astro';
       <p class="label card-label"><i class="sq c-green"></i>A week on a box</p>
       <PixelMap cols={28} rows={7} seed={7} tip="Restore point · before an agent run" />
       <div class="legend" style="margin-top:18px">
-        <span><i class="sq" style="--c:var(--cyan-muted)"></i>Box up</span>
-        <span><i class="sq c-yellow"></i>Agent working</span>
-        <span><i class="sq c-purple"></i>Restore point</span>
-        <span><i class="sq" style="--c:#3a3a3a"></i>Asleep</span>
+        <span><svg class="pi" style="--c:var(--cyan-muted)" aria-hidden="true"><use href="#px-server"/></svg>Box up</span>
+        <span><svg class="pi" style="--c:var(--yellow)" aria-hidden="true"><use href="#px-bot"/></svg>Agent working</span>
+        <span><svg class="pi" style="--c:var(--purple)" aria-hidden="true"><use href="#px-clock"/></svg>Restore point</span>
+        <span><svg class="pi" style="--c:#5a5a5a" aria-hidden="true"><use href="#px-moon"/></svg>Asleep</span>
       </div>
     </div>
     <div>
