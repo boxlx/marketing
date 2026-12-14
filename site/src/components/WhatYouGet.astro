@@ -1,13 +1,13 @@
 ---
 const items = [
-  { n: '01', name: 'Access', c: 'cyan', text: 'OpenSSH (key-only once you have a key), mosh, tmux and Tailscale.' },
-  { n: '02', name: 'Docker', c: 'pink', text: 'Docker Engine and compose. Published ports stay off the internet.' },
-  { n: '03', name: 'Dev tools', c: 'pink', text: 'git, gh, build-essential, ripgrep, fd, fzf, jq, bat and btop.' },
-  { n: '04', name: 'Languages', c: 'pink', text: 'mise, with node, bun and python by default. Anything mise supports.' },
-  { n: '05', name: 'Agents', c: 'yellow', text: 'Claude Code, Codex and OpenCode, each set up to read the box guide.' },
-  { n: '06', name: 'Safety', c: 'purple', text: 'A firewall, unattended security updates and a history of /etc.' },
-  { n: '07', name: 'Snapshots', c: 'purple', text: 'Restore points before and after every change, on btrfs via snapper.' },
-  { n: '08', name: 'One file', c: 'fg', text: '/etc/box/box.conf describes the machine. Anything else is a module.' },
+  { n: '01', name: 'Access', c: 'cyan', icon: 'key', text: 'OpenSSH (key-only once you have a key), mosh, tmux and Tailscale.' },
+  { n: '02', name: 'Docker', c: 'pink', icon: 'stack', text: 'Docker Engine and compose. Published ports stay off the internet.' },
+  { n: '03', name: 'Dev tools', c: 'pink', icon: 'tools', text: 'git, gh, build-essential, ripgrep, fd, fzf, jq, bat and btop.' },
+  { n: '04', name: 'Languages', c: 'pink', icon: 'braces', text: 'mise, with node, bun and python by default. Anything mise supports.' },
+  { n: '05', name: 'Agents', c: 'yellow', icon: 'bot', text: 'Claude Code, Codex and OpenCode, each set up to read the box guide.' },
+  { n: '06', name: 'Safety', c: 'purple', icon: 'shield', text: 'A firewall, unattended security updates and a history of /etc.' },
+  { n: '07', name: 'Snapshots', c: 'purple', icon: 'clock', text: 'Restore points before and after every change, on btrfs via snapper.' },
+  { n: '08', name: 'One file', c: 'fg', icon: 'file', text: '/etc/box/box.conf describes the machine. Anything else is a module.' },
 ];
 ---
 <section class="wrap" id="get">
@@ -46,7 +46,7 @@ const items = [
         </g>
       </svg>
       <div class="row" style="justify-content:center; margin-top:12px">
-        <span class="pill c-cyan"><i class="sq"></i>Access</span><span class="pill c-pink"><i class="sq"></i>Dev</span><span class="pill c-yellow"><i class="sq"></i>Agents</span><span class="pill c-purple"><i class="sq"></i>Safety</span>
+        <span class="pill c-cyan"><svg class="pi" aria-hidden="true"><use href="#px-key"/></svg>Access</span><span class="pill c-pink"><svg class="pi" aria-hidden="true"><use href="#px-tools"/></svg>Dev</span><span class="pill c-yellow"><svg class="pi" aria-hidden="true"><use href="#px-bot"/></svg>Agents</span><span class="pill c-purple"><svg class="pi" aria-hidden="true"><use href="#px-shield"/></svg>Safety</span>
       </div>
     </div>
 
@@ -56,7 +56,7 @@ const items = [
       <p class="lede" style="margin-top:20px">No desktop, no theme, no dotfiles war. box sits on stock Ubuntu or Debian, so vendor packages, Docker, CUDA and cloud images just work.</p>
       <ol class="zig">
         {items.map((it) => (
-          <li><span class={`pill c-${it.c}`}><i class="sq"></i><span class="n">{it.n}</span>{it.name}</span><p>{it.text}</p></li>
+          <li><span class={`pill c-${it.c}`}><svg class="pi" aria-hidden="true"><use href={`#px-${it.icon}`}/></svg><span class="n">{it.n}</span>{it.name}</span><p>{it.text}</p></li>
         ))}
       </ol>
     </div>

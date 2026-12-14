@@ -1,4 +1,5 @@
 ---
+import Dither from './Dither.astro';
 import PixelMap from './PixelMap.astro';
 ---
 <section class="wrap" id="safety">
@@ -29,6 +30,7 @@ import PixelMap from './PixelMap.astro';
   </div>
 
   <div class="card safety-map">
+    <span class="dither-layer" aria-hidden="true"><Dither color="var(--cyan-muted)" cell={4} /></span>
     <div>
       <p class="label card-label"><i class="sq c-green"></i>A week on a box</p>
       <PixelMap cols={28} rows={7} seed={7} tip="Restore point · before an agent run" />
