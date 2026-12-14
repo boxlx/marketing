@@ -54,10 +54,16 @@ section { position: relative; }
 .pi { width: 14px; height: 14px; color: var(--c, var(--fg-2)); flex: none; }
 .ticks .pi { width: 12px; height: 12px; }
 
-/* Dither: a canvas layer (Dither.astro) behind a card's content, faded with a mask.
-   Tune each spot with the layer's opacity and mask, not the canvas. */
-.dither-layer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
-.dither { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+/* Dithered blocks: a dim base of the block's color, with an ordered (Bayer 4x4)
+   dither of the full color on top, 2px per dot. --dc is the color; d1 to d4 set
+   how dense the dither is. Used by the week map and the footer skyline. */
+.dith { position: relative; overflow: hidden; background: color-mix(in srgb, var(--dc) 28%, transparent); }
+.dith::before { content: ""; position: absolute; inset: 0; background: var(--dc);
+  -webkit-mask-image: var(--dm); mask-image: var(--dm); -webkit-mask-size: 8px 8px; mask-size: 8px 8px; }
+.dith.d1 { --dm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/svg%3E"); }
+.dith.d2 { --dm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/svg%3E"); }
+.dith.d3 { --dm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/svg%3E"); }
+.dith.d4 { --dm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1'/%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/svg%3E"); }
 
 /* ── Rules, segments, crosshairs, dots ────────────────────────── */
 .seg { display: inline-flex; gap: 3px; align-items: center; }
@@ -228,9 +234,9 @@ section { position: relative; }
 
 /* pixel fields */
 .map { display: grid; gap: 4px; grid-template-columns: repeat(var(--cols), 1fr); }
-.map b { aspect-ratio: 1; border-radius: 3px; background: var(--ink-3); }
-.map b.up { background: var(--cyan-muted); } .map b.agent { background: var(--yellow); }
-.map b.snap { background: var(--purple); } .map b.you { background: var(--pink); }
+.map b { aspect-ratio: 1; border-radius: 3px; --dc: var(--ink-3); }
+.map b.up { --dc: var(--cyan-muted); } .map b.agent { --dc: var(--yellow); }
+.map b.snap { --dc: var(--purple); } .map b.you { --dc: var(--pink); }
 .map b.hl { outline: 2px solid #fff; outline-offset: 1px; position: relative; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--fg-2); }
 .legend span { display: inline-flex; align-items: center; gap: 8px; }
@@ -271,7 +277,6 @@ section { position: relative; }
 .split > div { display: flex; flex-direction: column; }
 .safety-map { margin-top: 20px; display: grid; grid-template-columns: 1fr 340px; gap: 0; }
 .safety-map > div { padding: 64px 32px 28px; position: relative; }
-.safety-map .dither-layer { opacity: .5; -webkit-mask-image: radial-gradient(110% 120% at 100% 100%, #000, transparent 62%); mask-image: radial-gradient(110% 120% at 100% 100%, #000, transparent 62%); }
 .safety-map > div + div { border-left: 1px solid var(--ink-4); padding-top: 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 
 /* ── Shape it ─────────────────────────────────────────────────── */
@@ -330,7 +335,6 @@ section { position: relative; }
 .foot-bar > div + div { border-left: 1px solid var(--ink-4); }
 .skyline { display: grid; gap: 4px; grid-template-columns: repeat(var(--cols), 1fr); border-top: 1px solid var(--ink-4); padding: 24px 1px 1px; position: relative; border-radius: 0 0 var(--r-xl) var(--r-xl); }
 .skyline b { aspect-ratio: 1; border-radius: 2px; position: relative; }
-.skyline .dither-layer { opacity: .4; -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 95%); mask-image: linear-gradient(to top, #000 15%, transparent 95%); }
 .chip svg { display: block; }
 .corner-px { position: absolute; bottom: 0; display: grid; grid-template-columns: repeat(3, 64px); grid-auto-rows: 64px; }
 .corner-px.l { left: 0; } .corner-px.r { right: 0; }

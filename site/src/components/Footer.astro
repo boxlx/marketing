@@ -1,5 +1,4 @@
 ---
-import Dither from './Dither.astro';
 import { skyline } from '../lib/pixels';
 import { INSTALL_CMD, REPO, repo, tree, VERSION } from '../lib/site';
 const cols = 72, rows = 11;
@@ -40,8 +39,7 @@ const year = new Date().getFullYear();
         <div><span class="status"><i class="sq"></i>{VERSION} · early, tested in CI on Ubuntu and Debian</span><a class="chip c-cyan" href={REPO} aria-label="box on GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#gh"/></svg></a></div>
       </div>
       <div class="skyline" style={`--cols:${cols}`} aria-hidden="true">
-        <span class="dither-layer"><Dither color="var(--orange-lo)" cell={3} scale={48} /></span>
-        {city.map((c) => <b style={c ? `background:${c}` : undefined}></b>)}
+        {city.map((c, i) => c ? <b class={`dith d${(i * 7 + (i % cols) * 3) % 4 + 1}`} style={`--dc:${c}`}></b> : <b></b>)}
       </div>
     </div>
   </div>

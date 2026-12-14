@@ -37,7 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <Symbols />
   <slot />
   <script>
-    // Copy buttons and the header border on scroll. The only other script is Dither.astro's.
+    // Copy buttons and the header border on scroll.
     for (const btn of document.querySelectorAll<HTMLElement>('[data-copy]')) {
       btn.addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(btn.dataset.copy ?? ''); } catch { return; }

@@ -19,8 +19,8 @@ The site will live at **box.ommishra.in**.
 ## Site
 
 A one-page static site. [Astro](https://astro.build) renders it at build time,
-and the only scripts on the page handle the copy buttons and the small
-dither canvases (`site/src/components/Dither.astro`, no dependencies). Fonts are
+and the only script on the page handles the copy buttons. The dithered blocks
+are plain CSS masks (`.dith` in `site/src/styles/site.css`). Fonts are
 self-hosted. The colors and type come from `brand/tokens.css`, and the logo
 and social card are copied from `brand/` on every build.
 
